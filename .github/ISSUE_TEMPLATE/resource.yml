@@ -1,0 +1,21 @@
+name: Suggest a resource
+description: A tool, lab, course or site that belongs in the library
+title: "Add: "
+body:
+  - type: input
+    attributes:
+      label: Name and link
+      placeholder: "CyberChef, https://gchq.github.io/CyberChef/"
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What is it for, and why is it good?
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Cost
+      options: [Free, Free tier, Paid]
+    validations:
+      required: true

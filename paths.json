@@ -1,0 +1,46 @@
+{
+  "Start from zero": {
+    "about": "New to security? Go in this order.",
+    "steps": [
+      ["Bitwarden", "Secure your own accounts first."],
+      ["Cisco Networking Academy", "Learn how networks work."],
+      ["OverTheWire", "Get comfortable with Linux. Do Bandit."],
+      ["TryHackMe", "Follow a beginner path from start to finish."],
+      ["Wireshark", "Watch the traffic you learned about."],
+      ["Professor Messer", "Fill the gaps with Security+."]
+    ]
+  },
+  "Web bug hunter": {
+    "about": "From your first web bug to your first report.",
+    "steps": [
+      ["OWASP Top 10", "Know what you are looking for."],
+      ["Burp Suite", "Install it and learn the proxy."],
+      ["PortSwigger Web Security Academy", "Do the labs. This is the main work."],
+      ["OWASP Juice Shop", "Practice without step-by-step hints."],
+      ["HackerOne Hacktivity", "Read real reports."],
+      ["Intigriti", "Pick one program and read its rules first."]
+    ]
+  },
+  "SOC analyst": {
+    "about": "Learn to detect and investigate attacks.",
+    "steps": [
+      ["Wireshark", "Read traffic with confidence."],
+      ["MITRE ATT&CK", "Learn how attacker behavior is described."],
+      ["LetsDefend", "Work alerts like an analyst."],
+      ["Wazuh", "Build a small SIEM at home."],
+      ["Sigma", "Write your first detection rule."],
+      ["CyberDefenders", "Investigate full cases."]
+    ]
+  },
+  "OSINT investigator": {
+    "about": "Find, check and record public information.",
+    "steps": [
+      ["OSINT Framework", "See which sources exist."],
+      ["Wayback Machine", "Recover deleted and changed pages."],
+      ["crt.sh", "Discover a company's domains."],
+      ["urlscan.io", "Inspect links without visiting them."],
+      ["Shodan", "Find exposed devices."],
+      ["Bellingcat Toolkit", "Learn from working investigators."]
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+name: Report a dead link
+description: A link that is gone or no longer what it says
+title: "Dead link: "
+body:
+  - type: input
+    attributes:
+      label: Which resource?
+    validations:
+      required: true
