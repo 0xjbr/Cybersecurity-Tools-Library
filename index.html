@@ -9,7 +9,7 @@
 <meta property="og:description" content="84 hand-picked tools, labs and courses. Say what you need to do, search the shelf, or follow a path.">
 <meta property="og:image" content="https://0xjbr.github.io/Cybersecurity-Tools-Library/docs/screenshot.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#07130f">
+<meta name="theme-color" content="#0d1614">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307130f'/%3E%3Cpath d='M7 7h5v18H7z' fill='%231c7050'/%3E%3Cpath d='M13 10h5v15h-5z' fill='%2346ffa4'/%3E%3Cpath d='M19.500 11l4.600-1.500 5 14.400-4.600 1.600z' fill='%238c2f3b'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/big-shoulders-bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -17,7 +17,7 @@
 @font-face{font-family:Shoulders;src:url(fonts/big-shoulders-bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Instrument;src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Instrument;src:url(fonts/instrument-sans-bold.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{--bg:#07130f;--wall:#0f3529;--panel:#0e211b;--raise:#16332a;--line:#23473b;--text:#eef6ef;--dim:#a3bfb2;--mint:#46ffa4;--paper:#f6efdc;
+:root{--bg:#0d1614;--wall:#15493a;--panel:#16231f;--raise:#20342e;--line:#2c463d;--text:#f3f4ec;--dim:#b3c2b8;--mint:#46ffa4;--paper:#f6efdc;--ink:#14231c;
 --side:max(20px,calc((100vw - 1320px)/2));color-scheme:dark}
 *{box-sizing:border-box;margin:0;min-width:0}
 [hidden]{display:none!important}
@@ -36,10 +36,12 @@ svg{display:block}
 .top{display:flex;align-items:end;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;padding-top:34px}
 h1{font-size:clamp(42px,6.2vw,84px);line-height:.92;letter-spacing:-.5px}
 .top p{color:var(--dim);margin-top:12px;font-size:17px}
-.links{display:flex;gap:8px;align-self:start}
-.links a,.links button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:8px;background:var(--panel);color:var(--text);text-decoration:none}
-.links a:hover,.links button:hover{background:var(--raise)}
-.links [aria-pressed=true]{background:var(--mint);color:#04150d}
+.links{display:flex;gap:4px;padding:5px;border-radius:12px;background:var(--panel)}
+.links button{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:8px;font-size:17px;white-space:nowrap}
+.links span{color:var(--dim);font-size:15px}
+.links button:hover{background:var(--raise)}
+.links [aria-pressed=true]{background:var(--mint);color:#04150d;font-weight:700}
+.links [aria-pressed=true] span{color:#0c4a2e}
 .find{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:18px 14px}
 .box{position:relative}
 .box svg{position:absolute;left:20px;top:50%;translate:0 -50%;color:#0b3a28;pointer-events:none}
@@ -53,51 +55,54 @@ h1{font-size:clamp(42px,6.2vw,84px);line-height:.92;letter-spacing:-.5px}
 #wipe:hover{background:#e4dcc4}
 
 /* Shelf */
-.shelf{position:relative;background:radial-gradient(90% 130% at 50% 0,#1a5642,var(--wall) 45%,#092019 100%)}
-.scroll{overflow-x:auto;scrollbar-width:none;padding-top:30px}
-.scroll::-webkit-scrollbar{display:none}
-.row{display:flex;min-width:1340px;padding-inline:max(20px,calc((100vw - 1640px)/2));gap:9px}
-.group{flex:var(--n) 1 0;min-width:86px;display:flex;flex-direction:column}
-.books{height:266px;display:flex;align-items:end;gap:1px}
-.spine{position:relative;flex:1 1 0;height:var(--h);background:linear-gradient(90deg,#0006,#fff2 22%,#fff0 45%,#0004) var(--c);border-radius:2px 2px 0 0;color:var(--paper);cursor:pointer;display:flex;align-items:center;justify-content:center;
-transition:translate .18s,opacity .25s;animation:rise .5s calc(var(--i)*7ms) backwards cubic-bezier(.2,.8,.3,1)}
-.spine::before,.spine::after{content:"";position:absolute;inset-inline:0;height:2px;background:#f0d9a077}
-.spine::before{top:9px}.spine::after{bottom:9px}
-.spine span{writing-mode:vertical-rl;font-size:13.500px;letter-spacing:.4px;line-height:1;white-space:nowrap;overflow:hidden;max-height:calc(var(--h) - 30px);text-overflow:ellipsis}
-.spine:hover{translate:0 -20px}
-.spine:hover+.spine,.spine:has(+.spine:hover){translate:0 -9px}
-.sorting .spine{opacity:.2}
-.sorting .spine.hit{opacity:1;translate:0 -14px;box-shadow:0 0 0 1px var(--mint),0 0 22px #46ffa455}
-.sorting .spine.hit:hover{translate:0 -24px}
-.label{display:block;width:100%;height:46px;text-align:center;font-size:18px;letter-spacing:.3px;color:#d3e6da;white-space:nowrap;position:relative}
-.label:hover,.label[aria-pressed=true]{color:var(--mint)}
-.label[aria-pressed=true]::after{content:"";position:absolute;inset:auto 18% 5px;height:3px;background:var(--mint)}
+.shelf{position:relative;background:radial-gradient(42% 74% at 26% 0,#3f8c6b88,#0000),radial-gradient(42% 74% at 74% 0,#3f8c6b88,#0000),linear-gradient(var(--wall),#0e2d24)}
+.board{overflow-x:auto;scrollbar-width:none;background:linear-gradient(#0000 calc(100% - 44px),#8a5a34 0 calc(100% - 41px),#6b4223 0 calc(100% - 22px),#4d2e18)}
+.board::-webkit-scrollbar{display:none}
+.row{display:flex;min-width:1240px;padding-inline:max(20px,calc((100vw - 1500px)/2));gap:16px}
+.group{flex:var(--n) 1 0;min-width:92px;display:flex;flex-direction:column}
+.books{height:206px;display:flex;align-items:end;gap:2px;transition:height .3s}
+.spine{position:relative;flex:1 1 0;max-width:46px;height:calc(var(--h)*var(--z,1));background:linear-gradient(90deg,#0007,#fff3 20%,#fff0 45%,#0005) var(--c);border-radius:3px 3px 0 0;color:var(--paper);cursor:pointer;display:flex;align-items:center;justify-content:center;
+transition:translate .18s,opacity .25s,height .3s;animation:rise .5s calc(var(--i)*7ms) backwards cubic-bezier(.2,.8,.3,1)}
+.spine::before,.spine::after{content:"";position:absolute;inset-inline:0;height:3px;background:#f0d9a08c}
+.spine::before{top:8px}.spine::after{bottom:8px}
+.spine span{writing-mode:vertical-rl;font-size:16.500px;letter-spacing:.3px;line-height:1;white-space:nowrap;overflow:hidden;max-height:calc(var(--h)*var(--z,1) - 26px);text-overflow:ellipsis}
+.spine.long span{white-space:normal;font-size:12.500px;line-height:1.02;text-align:center}
+.spine.mid span{font-size:14px;letter-spacing:0}
+.sorting .long span{white-space:nowrap}
+.spine:hover{translate:0 -14px}
+.spine:hover+.spine,.spine:has(+.spine:hover){translate:0 -6px}
+.sorting{--z:.64}
+.sorting .books{height:128px}
+.sorting .spine{opacity:.22}
+.sorting .spine.hit{opacity:1;translate:0 -7px;box-shadow:0 0 0 2px var(--mint),0 0 22px #46ffa466}
+.sorting .spine.hit:hover{translate:0 -14px}
+.label{display:block;align-self:center;height:44px;padding:0 4px}
+.label b{display:block;font-size:17px;letter-spacing:.3px;line-height:26px;padding:0 13px;border-radius:3px;color:#2b1c08;background:linear-gradient(#f3dc9c,#c79c4b);box-shadow:0 1px 2px #0009;white-space:nowrap}
+.label:hover b{background:linear-gradient(#fff0c0,#dcb566)}
+.label[aria-pressed=true] b{background:var(--mint);color:#04150d}
 .label:focus-visible{outline-offset:-3px}
-.plank{position:absolute;inset:auto 0 0;height:46px;background:linear-gradient(#2a4a3f,#12281f 5px,#0c1c16);box-shadow:0 -5px 14px #0007}
-.row{position:relative;z-index:1}
-#tip{position:fixed;z-index:9;pointer-events:none;max-width:290px;background:var(--paper);color:#0a1f17;padding:10px 14px;border-radius:7px;font-size:15px;line-height:1.35}
+#tip{position:fixed;z-index:9;pointer-events:none;max-width:290px;background:var(--paper);color:var(--ink);padding:10px 14px;border-radius:7px;font-size:15px;line-height:1.35;box-shadow:0 6px 20px #0008}
 #tip b{display:block;font-size:16px}
 .cap{color:var(--dim);font-size:14px;padding-top:10px}
 @keyframes rise{from{transform:translateY(60px);opacity:0}}
 
 /* Start here */
 h2{font-size:34px;line-height:1.05}
-.start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;padding-top:44px}
-.start>div{display:flex;flex-direction:column}
-.start>div>p{color:var(--dim);margin:4px 0 18px}
-.task{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 14px;padding:13px 0;border-top:1px solid var(--line)}
-li:last-child>.task{border-bottom:1px solid var(--line)}
-.task b{font-size:18px}
-.task small{color:var(--dim);font-size:14.500px;grid-column:1}
-.task svg{grid-area:1/2/3;color:var(--mint);transition:translate .18s}
-.task:hover b{color:var(--mint)}.task:hover svg{translate:5px 0}
-.pathgrid{flex:1;grid-auto-rows:1fr;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.path{width:100%;height:100%;display:flex;flex-direction:column;padding:20px;background:var(--panel);border-radius:10px;transition:background .18s}
+.start{padding-top:38px}
+.start>p,.intro>p{color:var(--dim);margin-top:4px;max-width:66ch}
+#tasks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.task{width:100%;height:100%;display:flex;flex-direction:column;gap:4px;padding:16px 18px;background:var(--panel);border-radius:10px;transition:background .18s}
+.task b{font-size:18px;line-height:1.25}
+.task small{color:var(--dim);font-size:14.500px;line-height:1.4}
+.task:hover{background:var(--raise)}.task:hover b{color:var(--mint)}
+.intro{padding-top:40px}.intro h2{font-size:clamp(38px,5vw,56px)}
+.pathgrid{display:grid;grid-auto-rows:1fr;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-top:24px}
+.path{width:100%;height:100%;display:flex;flex-direction:column;padding:26px;background:var(--panel);border-radius:10px;transition:background .18s}
 .path:hover{background:var(--raise)}
 .path .stack{display:flex;gap:4px;margin-bottom:18px}
 .path .stack .cover{flex:0 1 38px;padding-left:4px;transition:translate .2s}
 .path:hover .stack .cover:nth-child(odd){translate:0 -4px}
-.path h3{font-size:25px;line-height:1.1}
+.path h3{font-size:32px;line-height:1.1}
 .path p{font-size:16px;margin:4px 0 8px}
 .path .names{color:var(--dim);font-size:14.500px;margin:0 0 18px;flex:1}
 .meter{height:6px;border-radius:9px;background:#264d40;overflow:hidden}
@@ -106,7 +111,7 @@ li:last-child>.task{border-bottom:1px solid var(--line)}
 
 /* Covers and cards */
 .cover{flex:none;width:38px;height:50px;border-radius:2px 5px 5px 2px;background:linear-gradient(90deg,#0007 0 5px,#fff3 5px 6px,#fff0 7px) var(--c);color:var(--paper);display:grid;place-items:center;padding-left:5px;font-size:25px;line-height:1;box-shadow:2px 3px 7px #0006}
-.browse{display:grid;grid-template-columns:216px minmax(0,1fr);gap:44px;padding-top:52px;align-items:start}
+.browse{display:grid;grid-template-columns:216px minmax(0,1fr);gap:44px;padding-top:48px;align-items:start}
 .busy .browse{padding-top:32px}
 .browse.wide{grid-template-columns:minmax(0,1fr)}
 .browse.wide #view{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:22px 56px;align-items:start}
@@ -151,6 +156,39 @@ section.topic h3{font-size:25px;margin-bottom:12px}
 mark{background:#46ffa433;color:inherit;border-radius:2px;box-shadow:0 1px 0 var(--mint)}
 .found{animation:found 1.6s}
 @keyframes found{0%,60%{box-shadow:0 0 0 3px var(--mint)}}
+/* Certificates */
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pick .opt{width:auto;margin:0;gap:9px;align-items:center;min-height:44px;padding:0 15px;background:var(--panel);font-size:16px}
+.pick .opt[aria-pressed=true]{background:var(--mint)}
+.pick i{width:1px;background:var(--line);margin-inline:6px}
+.wall{padding-top:36px}
+.wall h3{font-size:32px;line-height:1.1}.wall h3+p{color:var(--dim);max-width:72ch;margin:4px 0 18px}
+.wall section+section{margin-top:52px}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:18px}
+.cert{position:relative;display:flex;flex-direction:column;padding:28px 28px 22px;background:linear-gradient(160deg,#fbf6e6,#eee3c6);color:var(--ink);border-radius:4px;box-shadow:0 0 0 7px #5f3b20,0 0 0 8px #8f6238,0 12px 22px #0007;margin:8px;transition:translate .2s}
+.cert::before{content:"";position:absolute;inset:9px;border:1.500px solid #b9984f;border-radius:2px;pointer-events:none}
+.cert:hover{translate:0 -4px}
+.by{display:flex;align-items:center;gap:11px;min-height:36px;font-weight:700;font-size:15px;line-height:1.2;color:#3a4a41}
+.by svg{flex:none;fill:var(--c)}
+.by em{flex:none;color:#14231c;font:700 25px/1 Shoulders,"Arial Narrow",sans-serif}
+.cert h4{font:700 27px/1.08 Shoulders,"Arial Narrow",sans-serif;margin:14px 0 6px}
+.code{white-space:nowrap}
+.cert h4 a{color:inherit;text-decoration:none}
+.cert h4 a::after{content:"";position:absolute;inset:0}
+.cert h4 a:focus-visible{outline:0}.cert h4 a:focus-visible::after{outline:3px solid var(--mint);outline-offset:9px}
+.cert p{font-size:15.500px;line-height:1.42;color:#33443b}
+.cert .note{margin-top:8px;font-weight:700;color:#7a3413;font-size:14.500px}
+.cert .prep{margin-top:8px;font-size:14.500px;position:relative;z-index:1;width:fit-content}
+.cert .prep a{color:#0b5a3c}
+.cert .facts{color:#33443b;margin-top:auto;padding-top:14px;align-self:auto}
+.cert .bars i{background:#c4b88f}.cert .bars i.on{background:#0f7a50}
+.sum{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-top:8px;padding-top:11px;border-top:1.500px solid #cdb67c}
+.sum strong{font:700 32px/1 Shoulders,"Arial Narrow",sans-serif}
+.sum span{font-weight:700;color:#0b5a3c;font-size:15px}
+.cert:hover .sum span{text-decoration:underline;text-underline-offset:3px}
+.cert mark{background:#ffe07a;box-shadow:none}
+.also{display:block;width:100%;margin-bottom:14px;padding:14px 18px;border-radius:9px;background:var(--paper);color:var(--ink);font-weight:700}
+.also:hover{background:#fff8e2}
 .empty{background:var(--panel);border-radius:10px;padding:30px;max-width:620px}
 .empty p{color:var(--dim);margin:6px 0 16px}
 
@@ -172,10 +210,10 @@ button.dot:hover{background:#21493c}
 .step .card p+p{margin-top:0}
 .done .card{opacity:.62}
 
-footer{margin-top:72px;padding-block:38px 46px;background:#0b1d17;color:var(--dim);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;font-size:15px}
+footer{margin-top:72px;padding-block:38px 46px;background:#121e1a;color:var(--dim);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;font-size:15px}
 footer b{color:var(--text)}
 footer p+p{margin-top:8px}
-@media(max-width:1000px){.start{grid-template-columns:minmax(0,1fr);gap:40px}
+@media(max-width:1000px){#tasks{grid-template-columns:repeat(2,minmax(0,1fr))}
 .browse{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:40px}
 .browse.wide #view{grid-template-columns:minmax(0,1fr)}.about{position:static}
 #filters{position:static;max-height:none;padding:0}
@@ -186,15 +224,15 @@ footer p+p{margin-top:8px}
 fieldset{margin-top:18px}
 fieldset div{display:flex;flex-wrap:wrap;gap:8px}
 .opt{width:auto;margin:0;min-height:44px;align-items:center;background:var(--panel);padding:0 13px}}
-@media(max-width:640px){h1{line-height:1}.top{padding-top:20px}.top .links{order:-1;width:100%}.top p{font-size:16px}
-.links a,.links button{padding:0 13px}
+@media(max-width:640px){h1{line-height:1}.top{padding-top:20px}.top p{font-size:16px}
+.links{order:-1;width:100%;gap:2px}.links button{flex:1 1 auto;justify-content:center;padding:0 6px;font-size:16px;min-height:44px}.links span{display:none}
 .key{display:none}#q{height:54px;font-size:17px;padding-right:56px}#wipe{top:3px}
 .find{padding-block:14px 12px}
-.row{min-width:1760px}.books{height:216px}.spine{height:calc(var(--h)*.8)}.spine span{max-height:calc(var(--h)*.8 - 26px);font-size:14px}
-.scroll{padding-top:26px}
-.busy .books{height:140px}.busy .spine{height:calc(var(--h)*.52)}.busy .spine span{max-height:calc(var(--h)*.52 - 24px)}
+.shelf{--z:.92}.shelf.sorting{--z:.6}.books{height:190px}.sorting .books{height:118px}.row{min-width:1180px;gap:12px}
+#tasks{gap:8px}.task{padding:13px 14px}.task b{font-size:16.500px}.task small{display:none}
+.certs{gap:12px}.cert{padding:25px 24px 20px}.pick i{display:none}
 .pathgrid{grid-template-columns:minmax(0,1fr)}
-.busy .top{display:none}
+.finding .top{display:none}
 .step{gap:12px;grid-template-columns:44px minmax(0,1fr)}.dot{width:44px;height:44px}.step:not(:last-child)::before{left:21px}
 footer{grid-template-columns:minmax(0,1fr)}}
 @media(hover:none){#tip{display:none}}
@@ -205,9 +243,9 @@ footer{grid-template-columns:minmax(0,1fr)}}
 <header class="top pad">
 <div>
 <h1>Cybersecurity Tools Library</h1>
-<p>84 hand-picked tools, labs and courses. Links are checked every week.</p>
+<p>84 hand-picked tools, labs and courses, and the certificates worth knowing.</p>
 </div>
-<nav class="links" aria-label="Site"><button id="saved" aria-pressed="false">Saved<span id="savedCount" hidden></span></button><a href="https://github.com/0xjbr/Cybersecurity-Tools-Library">GitHub</a></nav>
+<nav class="links" aria-label="Sections"><button data-view="tools">Tools</button><button data-view="certificates">Certificates</button><button data-view="paths">Paths</button><button data-view="saved">Saved<span id="savedCount" hidden></span></button></nav>
 </header>
 <div class="find pad" role="search"><div class="box">
 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><circle cx="9.500" cy="9.500" r="6.500"/><path d="M14.500 14.500 20 20"/></svg>
@@ -215,14 +253,13 @@ footer{grid-template-columns:minmax(0,1fr)}}
 <span class="key" id="key" aria-hidden="true"><kbd>/</kbd> to search</span>
 <button id="wipe" aria-label="Clear search" hidden>×</button>
 </div></div>
-<div class="shelf" id="shelf"><div class="scroll" id="scroll"><div class="row" id="row"></div></div><div class="plank"></div></div>
+<div class="shelf" id="shelf"></div>
 <p class="cap pad" id="cap">Every book is a resource. Taller books are harder. Pick a book to find it, or a label to see its topic.</p>
 <div id="tip" aria-hidden="true" hidden></div>
 <main>
-<section class="start pad" id="start" aria-label="Start here">
-<div><h2>What do you need to do?</h2><p>Pick a job and get the right tools in order.</p><ul id="tasks"></ul></div>
-<div><h2>Learn step by step</h2><p>Tick off steps as you go. Your progress stays in this browser.</p><ul class="pathgrid" id="paths"></ul></div>
-</section>
+<section class="start pad" id="start"><h2>What do you need to do?</h2><p>Pick a job and get the right tools in order.</p><ul id="tasks"></ul></section>
+<section class="intro pad" id="pathView" hidden><h2>Learn step by step</h2><p>Pick a goal and follow it in order. Tick off steps as you go. Your progress stays in this browser.</p><ul class="pathgrid" id="paths"></ul></section>
+<section class="intro pad" id="certView" hidden><h2>Certificates</h2><p>The free ones show that you finished a course. The paid ones are exams that employers often ask for by name.</p><div class="pick" id="pick" role="group" aria-label="Filter certificates"></div><div class="wall" id="wall"></div></section>
 <section class="browse pad" id="browse" aria-label="Browse">
 <details id="filters"><summary><span id="filterTitle">Filters</span></summary><div id="groups"></div></details>
 <div id="view"></div>
@@ -233,10 +270,11 @@ footer{grid-template-columns:minmax(0,1fr)}}
 <div>
 <p><b>Use security tools only on systems you own or have written permission to test.</b></p>
 <p>Missing something, or found a dead link? <a href="https://github.com/0xjbr/Cybersecurity-Tools-Library/issues/new/choose">Tell me about it</a>.</p>
-<p>No account, no tracking. What you save stays in this browser.</p>
+<p>No account, no tracking. What you save stays in this browser. <a href="https://github.com/0xjbr/Cybersecurity-Tools-Library">Source code</a>.</p>
 </div>
 <div>
-<p>More free tools: <a href="https://0xjbr.github.io/phishing-link-checker/">Phishing Link Checker</a>, <a href="https://0xjbr.github.io/ghost-check/">Ghost Check</a>, <a href="https://0xjbr.github.io/ghost-phone/">Ghost Phone</a>, <a href="https://0xjbr.github.io/ghost-pc/">Ghost PC</a></p>
+<p>More from <a href="https://github.com/0xjbr">0xjbr</a>: <a href="https://0xjbr.github.io/phishing-link-checker/">Phishing Link Checker</a>, <a href="https://0xjbr.github.io/ghost-check/">Ghost Check</a>, <a href="https://0xjbr.github.io/ghost-phone/">Ghost Phone</a>, <a href="https://0xjbr.github.io/ghost-pc/">Ghost PC</a></p>
+<p>Logos belong to their owners. This site is not affiliated with any provider and earns nothing from these links.</p>
 <p>Programmed by Saud Aljabri · © 2026</p>
 </div>
 </footer>
@@ -245,6 +283,8 @@ const ITEMS = [{"name":"TryHackMe","url":"https://tryhackme.com","category":"Han
 const TOPICS = {"Hands-on practice":{"short":"Practice","color":"#1c7050"},"OSINT & recon":{"short":"OSINT","color":"#1f5a73"},"Web security":{"short":"Web","color":"#8c2f3b"},"Network":{"short":"Network","color":"#2b5b94"},"Reverse engineering & malware":{"short":"Malware","color":"#6b2f5e"},"Forensics & incident response":{"short":"Forensics","color":"#7d5c22"},"Detection & threat intel":{"short":"Detection","color":"#21736a"},"Passwords & crypto":{"short":"Passwords","color":"#4a5662"},"Cloud & containers":{"short":"Cloud","color":"#3d69a8"},"Courses & career":{"short":"Courses","color":"#9a5a2a"},"Bug bounty":{"short":"Bounty","color":"#7a2230"},"News & community":{"short":"News","color":"#55642f"}};
 const PATHS = {"Start from zero":{"about":"New to security? Go in this order.","steps":[["Bitwarden","Secure your own accounts first."],["Cisco Networking Academy","Learn how networks work."],["OverTheWire","Get comfortable with Linux. Do Bandit."],["TryHackMe","Follow a beginner path from start to finish."],["Wireshark","Watch the traffic you learned about."],["Professor Messer","Fill the gaps with Security+."]]},"Web bug hunter":{"about":"From your first web bug to your first report.","steps":[["OWASP Top 10","Know what you are looking for."],["Burp Suite","Install it and learn the proxy."],["PortSwigger Web Security Academy","Do the labs. This is the main work."],["OWASP Juice Shop","Practice without step-by-step hints."],["HackerOne Hacktivity","Read real reports."],["Intigriti","Pick one program and read its rules first."]]},"SOC analyst":{"about":"Learn to detect and investigate attacks.","steps":[["Wireshark","Read traffic with confidence."],["MITRE ATT&CK","Learn how attacker behavior is described."],["LetsDefend","Work alerts like an analyst."],["Wazuh","Build a small SIEM at home."],["Sigma","Write your first detection rule."],["CyberDefenders","Investigate full cases."]]},"OSINT investigator":{"about":"Find, check and record public information.","steps":[["OSINT Framework","See which sources exist."],["Wayback Machine","Recover deleted and changed pages."],["crt.sh","Discover a company's domains."],["urlscan.io","Inspect links without visiting them."],["Shodan","Find exposed devices."],["Bellingcat Toolkit","Learn from working investigators."]]}};
 const TASKS = {"Check a phishing link":{"about":"Look at it from a safe distance. Do not open it yourself.","steps":[["urlscan.io","See a screenshot of the page and where it leads. Scans can be public, so remove personal details from the link."],["VirusTotal","Ask many security engines about the link at once."],["ANY.RUN","Still unsure? Open it inside an online sandbox."]]},"Find out if my email leaked":{"about":"Check first, then change any password you used twice.","steps":[["Have I Been Pwned","Enter your email and see which breaches include it."],["Bitwarden","Give every account its own password."]]},"Check a suspicious file":{"about":"Never open it on your own computer to find out.","steps":[["VirusTotal","Scan it with many engines. Uploads are shared, so nothing private."],["ANY.RUN","Watch what the file does when it runs in a sandbox."],["YARA","Write a rule to find similar files."]]},"Test my own website":{"about":"Start with the quick checks. Scan only sites you own or may test.","steps":[["SSL Labs Server Test","Get a grade for the HTTPS setup."],["CSP Evaluator","Find weak spots in the content security policy."],["ZAP","Scan the site for common problems."],["OWASP Cheat Sheets","Look up how to fix what you found."]]},"Decode a strange string":{"about":"Base64, hex, URL encoding, or something you do not recognize.","steps":[["CyberChef","Paste it in and try the Magic operation."],["Hashcat","If it is a password hash you may test, its example list helps you name the type."]]},"Look up a vulnerability":{"about":"You have a CVE number and need to know how urgent it is.","steps":[["CISA KEV Catalog","If it is listed here, attackers already use it."],["NVD","Read the details, score and affected versions."],["Exploit Database","See whether a public exploit exists."]]},"Map a company's domains":{"about":"Find what is visible from the internet, starting with one domain.","steps":[["crt.sh","List names from its certificates."],["DNSDumpster","See its DNS records and hosts."],["Censys","Look up the hosts and services behind them."],["Amass","Automate the search when you need more."]]},"Build a home lab":{"about":"Safe targets and tools to run on your own machine.","steps":[["OWASP Juice Shop","Run a broken shop and attack it."],["Wazuh","Collect logs and watch your attacks appear."],["Wireshark","Record the traffic between them."]]}};
+const CERTIFICATES = {"checked":"23 December 2026","items":[{"name":"Introduction to Cybersecurity","by":"Cisco","logo":"cisco","url":"https://www.netacad.com/courses/introduction-to-cybersecurity","price":"Free","track":"Foundations","level":"beginner","proof":"Badge","about":"The basics in plain language: threats, attacks and how to protect yourself."},{"name":"Junior Cybersecurity Analyst","by":"Cisco","logo":"cisco","url":"https://www.netacad.com/career-paths/cybersecurity","price":"Free","track":"Foundations","level":"beginner","proof":"Badge","about":"A 120-hour path through networks, endpoints and threat management. Available in Arabic."},{"name":"NSE 1 in Cybersecurity","by":"Fortinet","logo":"fortinet","url":"https://training.fortinet.com/local/staticpage/view.php?page=nse_1","price":"Free","track":"Foundations","level":"beginner","proof":"Exam and badge","about":"Cybersecurity and cloud fundamentals with an online exam at the end. Valid for 2 years."},{"name":"Blue Team Junior Analyst","by":"Security Blue Team","logo":"Centri","url":"https://www.centri.org/courses/blue-team-junior-analyst-pathway-bundle","price":"Free","track":"Defense","level":"beginner","proof":"Certificate","about":"Six short courses, about 30 hours: OSINT, network analysis, forensics and more."},{"name":"Ethical Hacker","by":"Cisco","logo":"cisco","url":"https://www.netacad.com/courses/ethical-hacker","price":"Free","track":"Offense","level":"intermediate","proof":"Badge","about":"70 hours and 34 labs on finding and reporting weaknesses. Available in Arabic."},{"name":"API Penetration Testing","by":"apisec University","logo":"apisec","url":"https://au.apisec.ai/courses/api-penetration-testing","price":"Free","track":"Web and API","level":"advanced","proof":"Certificate and badge","about":"Twelve modules on attacking APIs, from mapping them to chaining bugs.","prep":["Burp Suite"]},{"name":"OWASP API Security Top 10 and Beyond","by":"apisec University","logo":"apisec","url":"https://au.apisec.ai/courses/owasp-api-security-top-10-and-beyond","price":"Free","track":"Web and API","level":"intermediate","proof":"Certificate and badge","about":"Each API risk with a real exploit and the fix that stops it.","prep":["OWASP Top 10"]},{"name":"Developing Secure Software (LFD121)","by":"OpenSSF and Linux Foundation","logo":"linuxfoundation","url":"https://openssf.org/training/courses/","price":"Free","track":"Web and API","level":"beginner","proof":"Certificate","about":"14 to 18 hours for developers: design, write and test code that resists attacks.","prep":["OWASP Cheat Sheets"]},{"name":"Vulnerability Management (VMDR)","by":"Qualys","logo":"qualys","url":"https://www.qualys.com/training/course/vmdr/","price":"Free","track":"Defense","level":"intermediate","proof":"Exam and certificate","about":"Find, rank and fix weaknesses with the Qualys platform. Videos, labs and an exam."},{"name":"Operationalizing MITRE ATT&CK","by":"AttackIQ Academy","logo":"AttackIQ","url":"https://www.academy.attackiq.com/courses/foundations-of-operationalizing-mitre-attck","price":"Free","track":"Defense","level":"beginner","proof":"Certificate and badge","about":"Turn the ATT&CK framework into tests and detections you can use at work.","prep":["MITRE ATT&CK"]},{"name":"Security Operations Analyst (SC-200)","by":"Microsoft","logo":"microsoft","url":"https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/","price":"About $165","track":"Defense","level":"intermediate","proof":"Exam","about":"Investigate and respond to threats with Microsoft Sentinel and Defender.","note":"The price depends on your country."},{"name":"Certified in Cybersecurity (CC)","by":"ISC2","logo":"isc2","url":"https://www.isc2.org/certifications/cc","price":"$199","track":"Foundations","level":"beginner","proof":"Exam","about":"An entry-level exam from the organization behind CISSP. No experience needed.","prep":["Professor Messer"],"note":"No longer free: the free program closed in May 2026. Already have a code? Use it by 31 December 2026."},{"name":"Certified Defensive Security Analyst (CDSA)","by":"Hack The Box","logo":"hackthebox","url":"https://academy.hackthebox.com/preview/certifications/htb-certified-defensive-security-analyst","price":"$210","track":"Defense","level":"intermediate","proof":"Practical exam","about":"Investigate real incidents and write a professional report.","prep":["CyberDefenders"],"note":"You must also finish the SOC Analyst path, which needs a subscription."},{"name":"Certified Penetration Testing Specialist (CPTS)","by":"Hack The Box","logo":"hackthebox","url":"https://academy.hackthebox.com/preview/certifications/htb-certified-penetration-testing-specialist","price":"$210","track":"Offense","level":"intermediate","proof":"Practical exam","about":"Attack a realistic company network and write a professional report.","prep":["Hack The Box"],"note":"You must also finish the Penetration Tester path, which needs a subscription."},{"name":"Junior Penetration Tester (eJPT)","by":"INE Security","logo":"INE","url":"https://ine.com/security/certifications/ejpt-certification","price":"About $249","track":"Offense","level":"beginner","proof":"Practical exam","about":"A friendly first hands-on hacking exam, with one free retake.","prep":["TryHackMe"],"note":"You also need an INE subscription."},{"name":"CCNA Cybersecurity","by":"Cisco","logo":"cisco","url":"https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccnacbr.html","price":"$300","track":"Defense","level":"intermediate","proof":"Exam","about":"Security monitoring and analysis for SOC teams. Formerly CyberOps Associate.","prep":["Cisco Networking Academy","Wireshark"]},{"name":"AWS Certified Security - Specialty","by":"Amazon Web Services","logo":"AWS","url":"https://aws.amazon.com/certification/certified-security-specialty/","price":"$300","track":"Cloud","level":"advanced","proof":"Exam","about":"Protect data, accounts and workloads on AWS.","prep":["flAWS","Prowler"]},{"name":"Security Analyst Level 1 (SAL1)","by":"TryHackMe","logo":"tryhackme","url":"https://tryhackme.com/certification/security-analyst-level-1","price":"About $349","track":"Defense","level":"beginner","proof":"Practical exam","about":"Handle alerts in a simulated SOC and report what you find.","prep":["TryHackMe","LetsDefend"]},{"name":"Security+","by":"CompTIA","logo":"comptia","url":"https://www.comptia.org/en-us/certifications/security/","price":"About $439","track":"Foundations","level":"beginner","proof":"Exam","about":"The best-known first security exam. It covers a little of everything.","prep":["Professor Messer"],"note":"A new version, V8, came out in November 2026. Check which one your course teaches."},{"name":"CySA+","by":"CompTIA","logo":"comptia","url":"https://www.comptia.org/en-us/certifications/cybersecurity-analyst/","price":"About $439","track":"Defense","level":"intermediate","proof":"Exam","about":"Threat detection, vulnerability management and incident response.","prep":["LetsDefend"],"note":"The current version is V4."},{"name":"PenTest+","by":"CompTIA","logo":"comptia","url":"https://www.comptia.org/en-us/certifications/pentest/","price":"About $439","track":"Offense","level":"intermediate","proof":"Exam","about":"Plan, run and report a penetration test.","prep":["TryHackMe"]},{"name":"Practical Network Penetration Tester (PNPT)","by":"TCM Security","logo":"TCM","url":"https://certifications.tcm-sec.com/pnpt/","price":"About $499","track":"Offense","level":"intermediate","proof":"Practical exam","about":"Five days of hacking a network, then you present your findings live.","prep":["OSINT Framework"]},{"name":"Blue Team Level 1 (BTL1)","by":"Security Blue Team","logo":"Centri","url":"https://www.centri.org/certifications/blue-team-level-1","price":"£399","track":"Defense","level":"beginner","proof":"Practical exam","about":"Training plus a 24-hour incident response exam, with one free retake.","prep":["LetsDefend","CyberDefenders"]},{"name":"Certified Red Team Operator (CRTO)","by":"Zero-Point Security","logo":"Zero-Point","url":"https://www.zeropointsecurity.co.uk/course/red-team-ops","price":"About £399","track":"Offense","level":"advanced","proof":"Practical exam","about":"Red team skills against a Windows network. Retakes are free."},{"name":"CISSP","by":"ISC2","logo":"isc2","url":"https://www.isc2.org/certifications/cissp","price":"$749","track":"Governance","level":"advanced","proof":"Exam","about":"The well-known exam for experienced security professionals and leaders.","prep":["Security Certification Roadmap"],"note":"Needs several years of work experience."},{"name":"CISA","by":"ISACA","logo":"ISACA","url":"https://www.isaca.org/credentialing/cisa","price":"$760","track":"Governance","level":"advanced","proof":"Exam","about":"For people who audit information systems. $575 for ISACA members.","note":"Needs work experience. The application costs another $50."},{"name":"CISM","by":"ISACA","logo":"ISACA","url":"https://www.isaca.org/credentialing/cism","price":"$760","track":"Governance","level":"advanced","proof":"Exam","about":"For people who manage a security program. $575 for ISACA members.","note":"Needs work experience. The application costs another $50."},{"name":"Security Essentials (GSEC)","by":"GIAC","logo":"GIAC","url":"https://www.giac.org/certifications/security-essentials-gsec/","price":"$999","track":"Foundations","level":"intermediate","proof":"Exam","about":"Broad hands-on security knowledge, from the group behind SANS training.","note":"The training course is sold separately."},{"name":"OSCP+ with PEN-200","by":"OffSec","logo":"OffSec","url":"https://www.offsec.com/courses/pen-200/","price":"$1,749","track":"Offense","level":"advanced","proof":"Practical exam","about":"The famous 24-hour penetration testing exam, with the course and 90 days of labs.","prep":["Hack The Box"],"note":"The exam alone is $1,699."},{"name":"Burp Suite Certified Practitioner","by":"PortSwigger","logo":"portswigger","url":"https://portswigger.net/web-security/certification","price":"See website","track":"Web and API","level":"advanced","proof":"Practical exam","about":"Find and exploit web bugs against the clock. All the training is free.","prep":["PortSwigger Web Security Academy"],"note":"You also need a Burp Suite Professional license."}]};
+const LOGOS = {"cisco":{"color":"#0a7fa3","box":"0 5.67 24 12.65","path":"M16.331 18.171V17.06l-.022.01c-.25.121-.522.19-.801.203a1.186 1.186 0 01-.806-.237 1.038 1.038 0 01-.352-.498 1.21 1.21 0 01-.023-.667c.052-.225.178-.426.357-.569.16-.134.355-.218.562-.242a1.85 1.85 0 011.061.198l.024.013v-1.117l-.051-.014a2.862 2.862 0 00-1.011-.132 2.34 2.34 0 00-.903.206c-.287.132-.54.327-.739.571a2.221 2.221 0 00-.04 2.705c.295.378.709.645 1.175.756.491.12 1.006.102 1.487-.052l.082-.023M5.336 18.171V17.06l-.022.01c-.25.121-.522.19-.801.203a1.183 1.183 0 01-.806-.237 1.03 1.03 0 01-.351-.498 1.202 1.202 0 01-.024-.667c.052-.225.177-.426.357-.569.16-.134.355-.218.562-.242a1.85 1.85 0 011.061.198l.024.013v-1.117l-.051-.014a2.862 2.862 0 00-1.011-.132 2.344 2.344 0 00-.903.206 2.08 2.08 0 00-.74.571 2.224 2.224 0 00-.041 2.705 2.11 2.11 0 001.176.756c.491.12 1.005.102 1.487-.052l.083-.023M9.26 17.249l-.004.957.07.012c.22.041.441.069.664.085.195.019.391.022.587.012.187-.014.372-.049.551-.104.21-.06.405-.163.571-.305a1.16 1.16 0 00.333-.478 1.31 1.31 0 00-.007-.96 1.068 1.068 0 00-.298-.414 1.261 1.261 0 00-.438-.255l-.722-.268a.388.388 0 01-.197-.188.245.245 0 01.008-.219.382.382 0 01.154-.142.798.798 0 01.257-.074c.153-.022.308-.021.46.005.18.02.358.051.533.096l.038.008v-.883l-.069-.015a4.749 4.749 0 00-.543-.097 2.844 2.844 0 00-.714-.003c-.3.027-.585.143-.821.33-.16.126-.281.293-.351.484-.104.29-.105.608 0 .899.054.145.14.274.252.381.097.093.207.173.327.236.157.084.324.149.497.195.057.017.114.035.17.054l.085.031.024.01c.084.03.162.078.226.14.045.042.08.094.101.151a.325.325 0 01.001.161.339.339 0 01-.166.198.856.856 0 01-.275.086 2.032 2.032 0 01-.427.021 5.208 5.208 0 01-.557-.074 9.195 9.195 0 01-.287-.067l-.033-.006zm-2.475.995h1.05v-4.167h-1.05v4.167zm12.162-2.936a1.095 1.095 0 011.541.158 1.094 1.094 0 01-.157 1.541l-.017.014a1.096 1.096 0 01-1.367-1.713m-1.525.854a2.193 2.193 0 002.666 2.107 2.139 2.139 0 00.701-3.937 2.207 2.207 0 00-3.367 1.83M22.961 10.728a.52.52 0 001.039 0V9.573a.52.52 0 00-1.039 0v1.155M20.117 10.728a.522.522 0 001.041 0V8.139a.521.521 0 00-1.04 0v2.589M17.231 11.771a.521.521 0 001.039 0V6.17a.52.52 0 00-1.039 0v5.601M14.393 10.728a.521.521 0 001.04 0V8.139a.52.52 0 00-1.039 0v2.589M11.494 10.728a.522.522 0 001.039 0V9.573a.52.52 0 00-1.039 0v1.155M8.624 10.728a.52.52 0 001.039 0V8.139a.52.52 0 00-1.039 0v2.589M5.737 11.771a.52.52 0 001.039 0V6.17a.52.52 0 00-1.039 0v5.601M2.876 10.728a.522.522 0 001.04 0V8.139a.52.52 0 00-1.039 0v2.589M0 10.728a.521.521 0 001.039 0V9.573a.52.52 0 00-1.039 0v1.155"},"fortinet":{"color":"#d52b1e","box":"0 3.43 24 17.14","path":"M0 9.785h6.788v4.454H0zm8.666-6.33h6.668v4.453H8.666zm0 12.637h6.668v4.454H8.666zm8.522-6.307H24v4.454h-6.812zM2.792 3.455C1.372 3.814.265 5.404 0 7.425v.506h6.788V3.454zM0 16.091v.554c.24 1.926 1.276 3.466 2.624 3.9h4.188v-4.454zm24-8.184v-.506c-.265-1.998-1.372-3.587-2.792-3.972h-4.02v4.454H24zM21.376 20.57c1.324-.458 2.36-1.974 2.624-3.9v-.554h-6.812v4.454Z"},"comptia":{"color":"#c8202f","box":"0 9.38 24 5.24","path":"M11.8292 11.7067v1.8524a.608.608 0 0 1-.6016-.6136v-1.2366a.5728.5728 0 0 0-1.1428 0v1.8502a.5988.5988 0 0 1-.5998-.5978v-1.2524a.5746.5746 0 0 0-1.1455 0v1.2431a.608.608 0 0 1-.5998.6071V11.709c.0097-.6352.5325-1.1422 1.1676-1.1325h.0013c.331-.0046.6486.1302.8754.3713a1.1752 1.1752 0 0 1 .868-.3713c.6372-.013 1.1642.493 1.1772 1.1303zm7.0156-2.2917v3.563a.597.597 0 0 0 .6006.5811v-3.563a.5969.5969 0 0 0-.6006-.5811zM24 13.5258c-.324.0269-.675-.0697-.8011-.3435l-.3185-.6852h-2.1306l-.3157.7037c-.1494.2785-.544.3667-.8476.3667l1.738-3.8063a.5292.5292 0 0 1 .4762-.3435.5367.5367 0 0 1 .481.3435L24 13.5258zm-1.3759-1.6182-.8059-1.7671-.8038 1.767h1.6097zm-19.166.6387a1.8463 1.8463 0 0 1-1.1817.4373c-.9312 0-1.6888-.6824-1.6888-1.5133s.7604-1.5058 1.6888-1.5058c.501.0002.98.2055 1.3257.5682a.5812.5812 0 0 0 .7417.0827c-.362-.7502-1.1763-1.2376-2.0693-1.2376C1.0212 9.3778 0 10.3164 0 11.4722c0 1.1558 1.0175 2.0953 2.2745 2.0953a2.3846 2.3846 0 0 0 1.2885-.3713c.2605-.162.4823-.379.6499-.636a.5886.5886 0 0 0-.7548-.0139zm11.43-2.539h1.2877v2.9512a.5904.5904 0 0 0 .5728.6006h.0278v-3.5518h1.284a.5941.5941 0 0 0 .5932-.5932h-4.3503a.5904.5904 0 0 0 .5848.5932zm-7.3108 2.0665c0 .8364-.726 1.4853-1.6507 1.4853-.9283 0-1.6505-.6498-1.6505-1.4853s.725-1.4947 1.6505-1.4947c.9256 0 1.6507.6583 1.6507 1.4947zm-.6007-.0028c0-.5004-.4641-.894-1.05-.894-.5876 0-1.0509.3927-1.0509.894 0 .5013.4643.8875 1.051.8875s1.05-.387 1.05-.8875zm6.7975-1.5002c-.9506 0-1.6395.6433-1.6395 1.5178v2.5335a.596.596 0 0 0 .6016-.5857v-1.9496c0-.6313.5162-.9172 1.038-.9172.5486 0 .9812.3982.9812.9051 0 .4874-.4326.8754-.9813.8754-.3686 0-.6452-.0928-.8132-.2785v.0056a.7503.7503 0 0 0-.0381.1068.596.596 0 0 0 .4112.7241c.1462.0314.2953.0463.4447.0446.8885 0 1.581-.6508 1.5736-1.4761a1.4647 1.4647 0 0 0-.4642-1.075 1.642 1.642 0 0 0-1.114-.4308z"},"isc2":{"color":"#3c7038","box":"0 7.56 24 8.89","path":"M14.153 8.677c.876 0 1.592.333 2.196.839.014.012.063.051.077.064.059.049.071.052.142-.022l.068-.072.518-.566c.055-.065.046-.07.006-.112l-.071-.069c-.777-.69-1.776-1.183-2.936-1.183-2.454 0-4.366 1.972-4.366 4.45s1.912 4.438 4.366 4.438c1.16 0 2.161-.523 2.939-1.226.086-.074.118-.101.032-.187l-.528-.577c-.086-.087-.109-.066-.195.008-.604.505-1.372.861-2.248.861-1.763 0-3.194-1.431-3.194-3.317 0-1.898 1.431-3.329 3.194-3.329ZM4.1 9.824c0-.752.617-1.208 1.443-1.208.716 0 1.246.296 1.814.826.086.086.114.134.2.035l.512-.553c.087-.099.04-.123-.046-.209a3.317 3.317 0 0 0-2.492-1.159c-1.419 0-2.541.924-2.541 2.256 0 2.786 4.292 2.207 4.292 4.142 0 .789-.69 1.406-1.714 1.406-.985 0-1.504-.454-2.047-.971-.086-.087-.105-.107-.179-.033l-.585.553c-.087.074-.078.08-.017.179.561.756 1.607 1.344 2.828 1.344 1.53 0 2.849-1.011 2.849-2.429 0-2.934-4.317-2.28-4.317-4.179ZM1.147 7.639v7.616a.06.06 0 0 1-.019.044L.044 16.346c-.016.016-.044.004-.044-.019V7.639c0-.014.012-.026.026-.026h1.095c.014 0 .026.012.026.026Zm20.056-.066c-1.11 0-1.99.49-2.533 1.168a1.213 1.213 0 0 0-.057.081c-.04.061-.029.066.027.128.14.156.576.649.576.649.018.019.035.02.051.006l.075-.071c.346-.358.936-.95 1.849-.95 1.024 0 1.64.642 1.64 1.578 0 1.33-.762 1.962-2.459 3.389-.494.415-1.405 1.215-1.633 1.414a.158.158 0 0 0-.052.117v1.194c0 .053.063.082.103.047.468-.411 2.405-2.107 3.034-2.641 1.629-1.384 2.068-2.324 2.068-3.532 0-1.467-1.06-2.577-2.689-2.577Zm2.734 7.792H21.2a.064.064 0 0 0-.064.064v.81c0 .035.029.063.064.063h2.737a.063.063 0 0 0 .063-.063v-.81a.064.064 0 0 0-.063-.064Z"},"hackthebox":{"color":"#1a2332","box":"1.49 0 21.02 24","path":"m22.5106 6.4566.0008-.0123a.888.888 0 0 0-.2717-.6384c-.0084-.0084-.018-.0155-.0267-.0235-.0186-.0166-.0371-.0333-.0572-.0484-.0193-.0147-.04-.0276-.0607-.0406-.0096-.006-.0182-.0131-.0281-.0188L12.4576.1266a.891.891 0 0 0-.9223.0043L1.933 5.6744c-.0107.0062-.0203.014-.0307.0205-.0073.0047-.015.008-.0223.0128-.007.0047-.013.0106-.02.0155a.8769.8769 0 0 0-.147.1333l-.0026.003a.8872.8872 0 0 0-.2218.5847l.0009.014c-.0002.0088-.0015.0176-.0015.0264v11.0708c0 .3277.1802.6288.469.7836l9.5986 5.5417c.0076.0044.0158.0075.0236.0117a.8754.8754 0 0 0 .166.0687c.0134.004.0266.0083.0401.0117a.8793.8793 0 0 0 .072.0142c.0117.0019.0232.0045.0349.006a.835.835 0 0 0 .2157 0c.0117-.0015.0232-.0041.0348-.006a.9.9 0 0 0 .072-.0142c.0135-.0034.0267-.0077.04-.0117a.895.895 0 0 0 .0646-.0217.9134.9134 0 0 0 .1015-.047c.0078-.0042.016-.0072.0236-.0117l9.5986-5.5417a.8888.8888 0 0 0 .469-.7836V6.4779c0-.0071-.0012-.0142-.0014-.0213zM5.2543 6.0822l6.5367-3.774a.4182.4182 0 0 1 .4182 0l6.5366 3.774a.4182.4182 0 0 1 0 .7243l-6.5367 3.774a.4182.4182 0 0 1-.4182 0l-6.5366-3.774a.4182.4182 0 0 1 0-.7243zm5.6134 14.3449a.4172.4172 0 0 1-.626.3613L3.718 17.0218a.4173.4173 0 0 1-.2086-.3613V9.1279a.4172.4172 0 0 1 .6258-.3613l6.524 3.7666a.4172.4172 0 0 1 .2086.3614v7.5325zm9.623-3.7666a.4173.4173 0 0 1-.2086.3613l-6.5239 3.7666a.4172.4172 0 0 1-.6259-.3613v-7.5325c0-.149.0796-.2868.2087-.3614l6.5239-3.7666a.4172.4172 0 0 1 .6258.3613v7.5326z"},"tryhackme":{"color":"#212c42","box":"0.24 0 23.52 24","path":"M10.705 0C7.54 0 4.902 2.285 4.349 5.291a4.525 4.525 0 0 0-4.107 4.5 4.525 4.525 0 0 0 4.52 4.52h6.761a.625.625 0 1 0 0-1.25H4.761a3.273 3.273 0 0 1-3.27-3.27A3.273 3.273 0 0 1 6.59 7.08a.625.625 0 0 0 .7-1.035 4.488 4.488 0 0 0-1.68-.69 5.223 5.223 0 0 1 5.096-4.104 5.221 5.221 0 0 1 5.174 4.57 4.489 4.489 0 0 0-.488.305.625.625 0 1 0 .731 1.013 3.245 3.245 0 0 1 1.912-.616 3.278 3.278 0 0 1 3.203 2.61.625.625 0 0 0 1.225-.251 4.533 4.533 0 0 0-4.428-3.61 4.54 4.54 0 0 0-.958.105C16.556 2.328 13.9 0 10.705 0zm5.192 10.64a.925.925 0 0 0-.462.108.913.913 0 0 0-.313.29 1.27 1.27 0 0 0-.175.427 2.39 2.39 0 0 0-.054.514c0 .181.018.353.054.517.036.164.095.307.175.43a.899.899 0 0 0 .313.297c.127.073.281.11.462.11.18 0 .334-.037.46-.11a.897.897 0 0 0 .309-.296c.08-.124.137-.267.173-.431.036-.164.054-.336.054-.517 0-.18-.018-.352-.054-.514a1.271 1.271 0 0 0-.173-.426.901.901 0 0 0-.309-.291.917.917 0 0 0-.46-.108zm6.486 0a.925.925 0 0 0-.462.108.913.913 0 0 0-.313.29 1.27 1.27 0 0 0-.175.427 2.39 2.39 0 0 0-.053.514c0 .181.017.353.053.517.036.164.095.307.175.43a.899.899 0 0 0 .313.297c.127.073.281.11.462.11.18 0 .334-.037.46-.11a.897.897 0 0 0 .31-.296c.078-.124.136-.267.172-.431.036-.164.054-.336.054-.517 0-.18-.018-.352-.054-.514a1.271 1.271 0 0 0-.173-.426.901.901 0 0 0-.308-.291.916.916 0 0 0-.461-.108zm-8.537.068l-.84.618.313.43.476-.368v1.877h.603v-2.557zm6.486 0l-.841.618.314.43.477-.368v1.877h.603v-2.557zm-4.435.445c.08 0 .143.028.193.084.05.057.087.127.114.21.026.083.044.173.054.269a2.541 2.541 0 0 1 0 .533c-.01.097-.028.187-.054.27a.584.584 0 0 1-.114.21.243.243 0 0 1-.193.085.248.248 0 0 1-.195-.086.584.584 0 0 1-.118-.209 1.245 1.245 0 0 1-.056-.27 2.645 2.645 0 0 1 0-.533c.01-.096.029-.186.056-.27a.583.583 0 0 1 .118-.209.25.25 0 0 1 .195-.084zm6.486 0c.08 0 .144.028.193.084.05.057.087.127.114.21.027.083.044.173.054.269a2.541 2.541 0 0 1 0 .533c-.01.097-.027.187-.054.27a.584.584 0 0 1-.114.21.243.243 0 0 1-.193.085.249.249 0 0 1-.195-.086.581.581 0 0 1-.117-.209 1.245 1.245 0 0 1-.056-.27 2.642 2.642 0 0 1 0-.533c.01-.096.028-.186.056-.27a.58.58 0 0 1 .117-.209.25.25 0 0 1 .195-.084zm-2.191 3.51a.93.93 0 0 0-.463.109.908.908 0 0 0-.312.291c-.08.122-.139.263-.175.426a2.383 2.383 0 0 0-.054.514c0 .18.018.353.054.516.036.164.094.308.175.432a.91.91 0 0 0 .312.296.92.92 0 0 0 .463.11c.18 0 .333-.037.46-.11a.892.892 0 0 0 .308-.296 1.32 1.32 0 0 0 .174-.432c.036-.163.054-.335.054-.516 0-.18-.018-.352-.054-.514a1.274 1.274 0 0 0-.174-.426.89.89 0 0 0-.309-.291.918.918 0 0 0-.46-.108zm-6.402.07l-.841.617.314.43.476-.369v1.878h.604v-2.557zm2.125 0l-.841.617.314.43.477-.369v1.878h.603v-2.557zm2.116 0l-.84.617.313.43.477-.369v1.878h.603v-2.557zm2.16.443c.08 0 .144.028.194.085a.605.605 0 0 1 .114.21c.026.083.044.172.053.269a2.639 2.639 0 0 1 0 .532 1.28 1.28 0 0 1-.053.27.585.585 0 0 1-.114.21.244.244 0 0 1-.193.085.25.25 0 0 1-.196-.085.589.589 0 0 1-.117-.21 1.245 1.245 0 0 1-.056-.27 2.597 2.597 0 0 1 0-.532c.01-.097.028-.186.056-.27a.589.589 0 0 1 .117-.209.249.249 0 0 1 .196-.085zm-6.729 3.073a.676.676 0 0 0-.335.078.661.661 0 0 0-.227.211.91.91 0 0 0-.127.31c-.027.118-.04.242-.04.373s.013.256.04.375a.93.93 0 0 0 .127.313.65.65 0 0 0 .227.215c.092.053.204.08.335.08a.655.655 0 0 0 .334-.08.65.65 0 0 0 .225-.215c.057-.09.1-.194.125-.313a1.75 1.75 0 0 0 .04-.375c0-.13-.014-.255-.04-.373a.931.931 0 0 0-.125-.31.658.658 0 0 0-.225-.21.667.667 0 0 0-.334-.08zm3.086 0a.675.675 0 0 0-.336.078.661.661 0 0 0-.226.211.907.907 0 0 0-.127.31 1.69 1.69 0 0 0-.04.373c0 .131.013.256.04.375a.928.928 0 0 0 .127.313c.058.09.134.162.226.215.093.053.205.08.336.08a.655.655 0 0 0 .334-.08.65.65 0 0 0 .224-.215c.058-.09.1-.194.126-.313a1.752 1.752 0 0 0 0-.748.94.94 0 0 0-.126-.31.657.657 0 0 0-.224-.21.667.667 0 0 0-.334-.08zm5.108 0a.675.675 0 0 0-.336.078.661.661 0 0 0-.226.211.91.91 0 0 0-.127.31c-.027.118-.04.242-.04.373s.013.256.04.375a.931.931 0 0 0 .127.313c.058.09.134.162.226.215.093.053.205.08.336.08.13 0 .243-.027.334-.08a.65.65 0 0 0 .224-.215c.058-.09.1-.194.126-.313a1.75 1.75 0 0 0 .04-.375c0-.13-.014-.255-.04-.373a.943.943 0 0 0-.126-.31.657.657 0 0 0-.224-.21.668.668 0 0 0-.334-.08zm-6.658.05l-.61.448.227.311.346-.266v1.362h.438v-1.856zm3.068 0l-.61.448.227.311.346-.266v1.362h.438v-1.856zm5.108 0l-.611.448.228.311.346-.266v1.362h.438v-1.856zm-9.712.322c.058 0 .105.02.14.062a.421.421 0 0 1 .083.151.96.96 0 0 1 .04.196 1.932 1.932 0 0 1 0 .386.954.954 0 0 1-.04.197.421.421 0 0 1-.083.152.176.176 0 0 1-.14.061.18.18 0 0 1-.141-.06.427.427 0 0 1-.085-.153.887.887 0 0 1-.041-.197 1.96 1.96 0 0 1 0-.386.893.893 0 0 1 .04-.196.42.42 0 0 1 .086-.151.181.181 0 0 1 .141-.062zm3.086 0c.058 0 .104.02.14.062a.421.421 0 0 1 .082.151.94.94 0 0 1 .04.196 1.906 1.906 0 0 1 0 .386.93.93 0 0 1-.04.197.421.421 0 0 1-.082.152.176.176 0 0 1-.14.061.18.18 0 0 1-.141-.06.42.42 0 0 1-.086-.153.846.846 0 0 1-.04-.197 1.965 1.965 0 0 1-.011-.195c0-.057.004-.121.01-.191a.849.849 0 0 1 .041-.196.42.42 0 0 1 .086-.151.182.182 0 0 1 .141-.062zm5.108 0c.058 0 .104.02.14.062a.421.421 0 0 1 .082.151.92.92 0 0 1 .04.196 1.963 1.963 0 0 1 0 .386.943.943 0 0 1-.04.197.421.421 0 0 1-.082.152.177.177 0 0 1-.14.061.18.18 0 0 1-.142-.06.437.437 0 0 1-.085-.153.95.95 0 0 1-.04-.197 1.965 1.965 0 0 1-.011-.195c0-.057.004-.121.01-.191a.959.959 0 0 1 .04-.196.47.47 0 0 1 .086-.151.181.181 0 0 1 .142-.062zm-1.684 1.814a.675.675 0 0 0-.336.079.66.66 0 0 0-.227.21.91.91 0 0 0-.127.31 1.731 1.731 0 0 0 0 .748.939.939 0 0 0 .127.314c.059.09.134.162.227.215.093.053.205.08.336.08a.66.66 0 0 0 .334-.08.648.648 0 0 0 .224-.215c.058-.09.1-.195.126-.314a1.737 1.737 0 0 0-.001-.747.928.928 0 0 0-.125-.31.65.65 0 0 0-.224-.211.668.668 0 0 0-.334-.079zm3.063 0a.676.676 0 0 0-.336.079.664.664 0 0 0-.227.21.906.906 0 0 0-.127.31 1.74 1.74 0 0 0 0 .748.936.936 0 0 0 .127.314.66.66 0 0 0 .227.215c.092.053.204.08.336.08a.654.654 0 0 0 .334-.08.648.648 0 0 0 .223-.215c.058-.09.1-.195.126-.314a1.74 1.74 0 0 0 0-.747.928.928 0 0 0-.126-.31.65.65 0 0 0-.223-.211.666.666 0 0 0-.334-.079zm-1.545.05l-.611.448.228.312.346-.267v1.363h.438v-1.856zm-1.518.323c.057 0 .104.02.14.061a.42.42 0 0 1 .082.152.91.91 0 0 1 .04.195 1.966 1.966 0 0 1 0 .387.951.951 0 0 1-.04.197.421.421 0 0 1-.082.152.177.177 0 0 1-.14.06.18.18 0 0 1-.142-.06.428.428 0 0 1-.085-.152.914.914 0 0 1-.04-.197 1.96 1.96 0 0 1-.011-.195c0-.058.003-.122.01-.192a.923.923 0 0 1 .041-.195c.02-.06.048-.11.085-.152a.181.181 0 0 1 .142-.061zm3.063 0c.057 0 .104.02.14.061a.42.42 0 0 1 .082.152.94.94 0 0 1 .04.195 1.91 1.91 0 0 1 0 .387.93.93 0 0 1-.04.197.422.422 0 0 1-.083.152.175.175 0 0 1-.14.06.18.18 0 0 1-.141-.06.423.423 0 0 1-.085-.152.907.907 0 0 1-.04-.197 1.95 1.95 0 0 1 0-.387.915.915 0 0 1 .04-.195c.02-.06.048-.11.085-.152a.182.182 0 0 1 .142-.061zm-9.713.185a.465.465 0 0 0-.232.055.456.456 0 0 0-.157.146.627.627 0 0 0-.089.215 1.168 1.168 0 0 0-.027.259c0 .09.009.177.027.26a.648.648 0 0 0 .089.216c.04.063.093.112.157.149a.459.459 0 0 0 .232.056c.09 0 .168-.02.231-.056a.45.45 0 0 0 .156-.149.67.67 0 0 0 .087-.217 1.218 1.218 0 0 0 0-.518.647.647 0 0 0-.087-.215.448.448 0 0 0-.156-.146.458.458 0 0 0-.23-.055zm1.052.035l-.423.31.158.217.24-.185v.944h.303v-1.286zm-1.052.224c.04 0 .073.014.097.042a.284.284 0 0 1 .057.105.69.69 0 0 1 .028.136c.004.049.007.092.007.133 0 .04-.003.086-.007.135a.684.684 0 0 1-.028.136.285.285 0 0 1-.057.105.123.123 0 0 1-.097.043.125.125 0 0 1-.098-.043.298.298 0 0 1-.059-.105.612.612 0 0 1-.028-.136 1.39 1.39 0 0 1 0-.268.62.62 0 0 1 .028-.136.297.297 0 0 1 .06-.105.125.125 0 0 1 .097-.042zm3.775 1.394a.463.463 0 0 0-.232.054.452.452 0 0 0-.157.146.621.621 0 0 0-.088.214 1.19 1.19 0 0 0 0 .519.641.641 0 0 0 .088.217.46.46 0 0 0 .157.15.458.458 0 0 0 .232.054.454.454 0 0 0 .232-.055.45.45 0 0 0 .155-.149.664.664 0 0 0 .087-.217 1.189 1.189 0 0 0 0-.519.642.642 0 0 0-.087-.214.446.446 0 0 0-.155-.146.459.459 0 0 0-.232-.054zm1.052.034l-.423.31.158.216.24-.185v.945h.303V22.68zm-1.052.223c.04 0 .073.014.098.043a.3.3 0 0 1 .057.105.643.643 0 0 1 .027.135 1.31 1.31 0 0 1 0 .268.654.654 0 0 1-.027.137.307.307 0 0 1-.057.105.124.124 0 0 1-.098.042.125.125 0 0 1-.098-.042.293.293 0 0 1-.059-.105.618.618 0 0 1-.028-.137 1.364 1.364 0 0 1 0-.268.612.612 0 0 1 .028-.135.287.287 0 0 1 .06-.105.123.123 0 0 1 .097-.043z"},"portswigger":{"color":"#d9480f","box":"0 0 24 24","path":"M0 0v24h10.718v-3.805l3.496-4.272h-3.496v-5.205H4.427l6.291-7.767V0Zm13.282 0v3.884L9.786 8.155h3.496v5.205h6.291l-6.291 7.767V24H24V0Z"},"linuxfoundation":{"color":"#003778","box":"0 0 24 24","path":"M4.8 19.2h9.6V24H0V9.6h4.8v9.6zM0 0v7.2h4.8V4.822h14.4V19.2h-2.4V24H24V0H0z"},"qualys":{"color":"#c9211a","box":"1.92 0 20.16 24","path":"M11.9986 0C5.4353 0 2.1382 3.5117 2.1382 3.5117s-.3775 2.5993-.1366 7.8332C2.3654 19.2513 11.999 24.0005 11.9999 24c.001-.0005 9.6347-4.7488 9.9985-12.6551.2408-5.2339-.1364-7.8332-.1364-7.8332S18.562 0 11.9986 0zm-.6782 2.9194a7.3657 7.3657 0 0 1 8.0454 7.3343 7.1158 7.1158 0 0 1-2.7712 5.6342c-1.1788-.108-2.4098-.4423-2.9676-.7605 1.4379-.9177 3.3036-2.7033 3.3036-4.8737a4.9361 4.9361 0 0 0-4.9305-4.9305c-2.7165 0-4.9266 2.2743-4.9266 5.0698 0 2.332 1.2355 4.1624 3.6718 5.4404 1.5943.8363 3.9724 1.449 6.4852 1.7723-.418.6225-1.533 1.686-2.1847 2.0462-3.0087-.4934-5.6513-1.5354-7.4578-3.0964-1.9323-1.6699-2.9536-3.8488-2.9536-6.3018a7.3657 7.3657 0 0 1 6.686-7.3343Z"},"microsoft":{"color":"#3b3b3b","box":"1 1 22 22","path":"M1 1h10.500v10.500H1zM12.500 1H23v10.500H12.500zM1 12.500h10.500V23H1zM12.500 12.500H23V23H12.500z"}};
 const LEVELS = {beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced'};
 const COSTS = {free: 'Free', freemium: 'Free tier', paid: 'Paid'};
 const KINDS = {online: 'Online', download: 'Download', read: 'Read or watch'};
@@ -269,12 +309,15 @@ const saved = stored('saved'), done = stored('library-done');
 for (const name of saved) if (!byName.has(name)) saved.delete(name);
 
 let state = {};
-const blank = () => ({q: '', category: '', kind: '', level: '', cost: '', saved: false, guide: ''});
+const blank = () => ({q: '', category: '', kind: '', level: '', cost: '', saved: false, guide: '', view: 'tools', track: '', price: ''});
 function fromUrl() {
   const query = new URLSearchParams(location.search), next = blank();
   next.q = query.get('q') || '';
   for (const key in FACETS) if (Object.hasOwn(FACETS[key][1], query.get(key) || '')) next[key] = query.get(key);
   next.saved = query.get('saved') === '1';
+  if (['certificates', 'paths'].includes(query.get('view'))) next.view = query.get('view');
+  if (CERTIFICATES.items.some(item => item.track === query.get('track'))) next.track = query.get('track');
+  if (['free', 'paid'].includes(query.get('price'))) next.price = query.get('price');
   const guide = query.get('path') || query.get('task') || '';
   if (Object.hasOwn(guides, guide)) return {...blank(), guide};
   return next;
@@ -283,7 +326,10 @@ function toUrl() {
   const query = new URLSearchParams();
   if (state.guide) query.set(state.guide in PATHS ? 'path' : 'task', state.guide);
   else {
+    if (state.view !== 'tools') query.set('view', state.view);
     if (state.q.trim()) query.set('q', state.q.trim());
+    if (state.track) query.set('track', state.track);
+    if (state.price) query.set('price', state.price);
     for (const key in FACETS) if (state[key]) query.set(key, state[key]);
     if (state.saved) query.set('saved', '1');
   }
@@ -310,7 +356,7 @@ function el(tag, props = {}, ...children) {
 }
 function icon(path, size, box = 24) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), shape = document.createElementNS(svg.namespaceURI, 'path');
-  for (const [key, value] of Object.entries({width: size, height: size, viewBox: `0 0 ${box} ${box}`, 'aria-hidden': 'true'})) svg.setAttribute(key, value);
+  for (const [key, value] of Object.entries({width: size, height: size, viewBox: typeof box === 'string' ? box : `0 0 ${box} ${box}`, 'aria-hidden': 'true'})) svg.setAttribute(key, value);
   shape.setAttribute('d', path);
   svg.append(shape);
   return svg;
@@ -336,12 +382,10 @@ function card(item, tag, why) {
     save.setAttribute('aria-pressed', saved.has(item.name));
     state.saved ? render() : countSaved();
   };
-  const rank = Object.keys(LEVELS).indexOf(item.level);
-  const bars = el('span', {className: 'bars', 'aria-hidden': 'true'}, ...[0, 1, 2].map(i => el('i', {className: i <= rank ? 'on' : ''})));
   const node = el(tag, {className: 'card'}, cover(item),
     el('a', {href: item.url, target: '_blank', rel: 'noopener'}, ...marked(item.name)),
     el('div', {}, ...(why ? [el('p', {className: 'why', textContent: why})] : []), el('p', {}, ...marked(item.about))),
-    el('div', {className: 'facts'}, el('span', {className: 'level'}, bars, LEVELS[item.level]), el('span', {textContent: COSTS[item.cost]}), el('span', {textContent: KINDS[item.kind]})),
+    el('div', {className: 'facts'}, levelMark(item.level), el('span', {textContent: COSTS[item.cost]}), el('span', {textContent: KINDS[item.kind]})),
     save);
   node.dataset.name = item.name;
   return node;
@@ -358,12 +402,7 @@ function score(item) {
 
 function guideButton(title) {
   return el('button', {className: 'task', onclick: () => go({...blank(), guide: title})}, el('b', {textContent: title}),
-    el('small', {textContent: TASKS[title].steps.map(([name]) => name).join(', ')}), arrow());
-}
-function arrow() {
-  const svg = icon('M4 12h15M13 6l6 6-6 6', 24);
-  svg.setAttribute('fill', 'none'); svg.setAttribute('stroke', 'currentColor'); svg.setAttribute('stroke-width', '2.200');
-  return svg;
+    el('small', {textContent: TASKS[title].steps.map(([name]) => name).join(', ')}));
 }
 const doneKey = (title, name) => title + ' / ' + name;
 const progress = title => PATHS[title].steps.filter(([name]) => done.has(doneKey(title, name))).length;
@@ -398,7 +437,7 @@ function drawGuide() {
     return el('li', {className: 'step' + (ticked ? ' done' : '')}, dot, card(byName.get(name), 'div', why));
   }));
   const n = isPath ? progress(title) : 0;
-  $('view').replaceChildren(el('div', {className: 'about'}, el('button', {className: 'back', textContent: '← All resources', onclick: () => go(blank())}),
+  $('view').replaceChildren(el('div', {className: 'about'}, el('button', {className: 'back', textContent: isPath ? '← All paths' : '← All tools', onclick: () => go({...blank(), view: isPath ? 'paths' : 'tools'})}),
     el('h2', {textContent: title, tabIndex: -1, id: 'guideTitle'}), el('p', {className: 'lead', textContent: about}),
     ...(isPath ? [el('div', {className: 'track'}, meter(title), el('span', {role: 'status', textContent: n === steps.length ? 'Finished. Well done.' : `${n} of ${steps.length} done`}))] : [])), list);
 }
@@ -409,6 +448,8 @@ function drawList(items) {
   if (state.saved) chips.push(el('button', {className: 'chip', textContent: 'Saved ×', 'aria-label': 'Remove filter: Saved', onclick: () => go({saved: false})}));
   if (chips.length + !!state.q > 1) chips.push(el('button', {className: 'chip all', textContent: 'Clear all', onclick: () => go(blank())}));
   const out = [el('div', {className: 'status'}, el('strong', {role: 'status', textContent: plural(items.length, 'resource')}), ...chips)];
+  const certificates = state.q.trim() ? CERTIFICATES.items.filter(item => certMatches(item)).length : 0;
+  if (certificates) out.push(el('button', {className: 'also', textContent: `${plural(certificates, 'certificate')} also ${certificates === 1 ? 'matches' : 'match'} “${state.q.trim()}” →`, onclick: () => go({...blank(), view: 'certificates', q: state.q})}));
   if (!items.length) {
     const none = state.saved && !saved.size;
     out.push(el('div', {className: 'empty'}, el('h3', {textContent: none ? 'Nothing saved yet' : 'Nothing on the shelf matches'}),
@@ -421,6 +462,49 @@ function drawList(items) {
     if (group.length) out.push(el('section', {className: 'topic'}, el('h3', {textContent: topic}), el('ul', {className: 'grid'}, ...group.map(item => card(item, 'li')))));
   }
   $('view').replaceChildren(...out);
+}
+
+function certMatches(item, except) {
+  const free = item.price === 'Free' ? 'free' : 'paid';
+  const all = [item.name, item.by, item.about, item.track, item.proof, item.price, free, 'certificate certification exam'].join(' ').toLowerCase();
+  return words().every(word => all.includes(word)) && (except === 'track' || !state.track || item.track === state.track) && (except === 'price' || !state.price || free === state.price);
+}
+function levelMark(level) {
+  const rank = Object.keys(LEVELS).indexOf(level);
+  return el('span', {className: 'level'}, el('span', {className: 'bars', 'aria-hidden': 'true'}, ...[0, 1, 2].map(i => el('i', {className: i <= rank ? 'on' : ''}))), LEVELS[level]);
+}
+function certificate(item) {
+  const logo = LOGOS[item.logo], mark = logo ? icon(logo.path, 34, logo.box) : el('em', {textContent: item.logo, 'aria-hidden': item.logo !== item.by});
+  if (logo) {
+    // Wide logos would look tiny in a square, so give every logo a similar area.
+    const [, , width, height] = logo.box.split(' ').map(Number), scale = Math.min(34 / height, 78 / width);
+    mark.setAttribute('width', width * scale); mark.setAttribute('height', height * scale);
+    mark.style.setProperty('--c', logo.color);
+  }
+  const prep = (item.prep || []).flatMap((name, i) => [i ? ', ' : 'Prepare with ', el('a', {href: byName.get(name).url, target: '_blank', rel: 'noopener', textContent: name})]);
+  return el('li', {className: 'cert'}, el('div', {className: 'by'}, mark, ...(item.logo === item.by ? [] : [el('span', {}, ...marked(item.by))])),
+    el('h4', {}, el('a', {href: item.url, target: '_blank', rel: 'noopener'}, ...item.name.split(/(\([^)]*\))/).filter(Boolean).map(part => el('span', {className: part[0] === '(' ? 'code' : ''}, ...marked(part))))), el('p', {}, ...marked(item.about)),
+    ...(item.note ? [el('p', {className: 'note', textContent: item.note})] : []), ...(prep.length ? [el('p', {className: 'prep'}, ...prep)] : []),
+    el('div', {className: 'facts'}, levelMark(item.level), el('span', {textContent: item.track}), el('span', {textContent: item.proof})),
+    el('div', {className: 'sum'}, el('strong', {textContent: item.price}), el('span', {textContent: item.price === 'Free' ? 'Open the course' : 'See the exam', 'aria-hidden': 'true'})));
+}
+function drawCertificates() {
+  const focused = document.activeElement?.dataset?.opt;
+  const option = (key, value, label) => {
+    const on = state[key] === value, n = CERTIFICATES.items.filter(item => certMatches(item, key) && (key === 'track' ? item.track === value : (item.price === 'Free') === (value === 'free'))).length;
+    const button = el('button', {className: 'opt', 'aria-pressed': on, disabled: !n && !on, onclick: () => go({[key]: on ? '' : value})}, el('span', {textContent: label}), el('span', {textContent: n}));
+    button.dataset.opt = key + value;
+    return button;
+  };
+  $('pick').replaceChildren(option('price', 'free', 'Free'), option('price', 'paid', 'Paid'), el('i'), ...[...new Set(CERTIFICATES.items.map(item => item.track))].map(track => option('track', track, track)));
+  if (focused) [...$('pick').children].find(node => node.dataset.opt === focused)?.focus({preventScroll: true});
+  const items = CERTIFICATES.items.filter(item => certMatches(item)), out = [];
+  const group = (title, text, list) => list.length && out.push(el('section', {}, el('h3', {textContent: `${title} (${list.length})`}), el('p', {textContent: text}), el('ul', {className: 'certs'}, ...list.map(certificate))));
+  group('Free', 'No payment for the course or the certificate. You need an account with the provider.', items.filter(item => item.price === 'Free'));
+  group('Paid', `Prices in US dollars unless shown, checked on ${CERTIFICATES.checked}. They change by country, and tax is extra. “About” means the price came from sellers and guides, not the provider’s own page.`, items.filter(item => item.price !== 'Free'));
+  if (!out.length) out.push(el('div', {className: 'empty'}, el('h3', {textContent: 'No certificate matches'}), el('p', {textContent: 'Try one shorter word, or remove a filter.'}),
+    el('button', {className: 'chip', textContent: 'Show all certificates', onclick: () => go({...blank(), view: 'certificates'})})));
+  $('wall').replaceChildren(...out);
 }
 
 function drawFilters() {
@@ -438,43 +522,53 @@ function drawFilters() {
 }
 
 function render() {
-  const {guide} = state, items = ITEMS.filter(item => matches(item));
+  const {guide, view} = state, tools = view === 'tools' || !!guide, items = ITEMS.filter(item => matches(item));
   const busy = !!(guide || state.q.trim() || state.saved || Object.keys(FACETS).some(key => state[key]));
   const hits = new Set(guide ? guides[guide].steps.map(([name]) => name) : items.map(item => item.name));
   document.body.classList.toggle('busy', busy);
   $('shelf').classList.toggle('sorting', busy);
   for (const spine of document.querySelectorAll('.spine')) spine.classList.toggle('hit', busy && hits.has(spine.dataset.name));
   for (const label of document.querySelectorAll('.label')) label.setAttribute('aria-pressed', label.dataset.topic === state.category);
-  $('start').hidden = $('cap').hidden = busy;
+  document.body.classList.toggle('finding', !!state.q.trim());
+  $('start').hidden = $('cap').hidden = busy || !tools;
+  $('shelf').hidden = $('browse').hidden = !tools;
+  $('certView').hidden = guide || view !== 'certificates';
+  $('pathView').hidden = guide || view !== 'paths';
+  $('q').placeholder = view === 'certificates' ? 'Search certificates…' : 'Search: phishing, dns, malware…';
+  const tab = guide ? (guide in PATHS ? 'paths' : 'tools') : state.saved ? 'saved' : view;
+  for (const button of document.querySelectorAll('[data-view]')) button.setAttribute('aria-pressed', button.dataset.view === tab);
   $('filters').hidden = !!guide;
   $('browse').classList.toggle('wide', !!guide);
-  $('saved').setAttribute('aria-pressed', state.saved);
   countSaved();
   $('wipe').hidden = !state.q;
   $('key').hidden = !!state.q;
   $('tip').hidden = true;
-  if (guide) drawGuide(); else { drawFilters(); drawList(items); if (!busy) drawPaths(); }
-  const first = busy && document.querySelector('.spine.hit');
-  if (first && $('scroll').scrollWidth > $('scroll').clientWidth) $('scroll').scrollLeft = first.offsetLeft + first.offsetParent.offsetLeft - 60;
+  if (guide) drawGuide(); else if (view === 'certificates') drawCertificates(); else if (view === 'paths') drawPaths(); else { drawFilters(); drawList(items); }
+  if (busy) for (const board of document.querySelectorAll('.board')) {
+    const first = board.querySelector('.spine.hit');
+    if (first && board.scrollWidth > board.clientWidth) board.scrollLeft += first.getBoundingClientRect().left - 60;
+  }
 }
 
 function drawShelf() {
   let i = 0;
-  $('row').append(...Object.entries(TOPICS).map(([topic, {short, color}]) => {
-    const items = ITEMS.filter(item => item.category === topic);
+  const boards = [[], []];
+  for (const [topic, {short, color}] of Object.entries(TOPICS)) {
+    const items = ITEMS.filter(item => item.category === topic), board = boards[i * 2 < ITEMS.length - items.length ? 0 : 1];
     const books = items.map(item => {
-      const wobble = [...item.name].reduce((sum, letter) => sum + letter.charCodeAt(0), 0) % 17;
-      const spine = el('div', {className: 'spine'}, el('span', {textContent: item.name}));
+      const wobble = [...item.name].reduce((sum, letter) => sum + letter.charCodeAt(0), 0) % 13;
+      const spine = el('div', {className: 'spine' + (item.name.length > 20 ? ' long' : item.name.length > 14 ? ' mid' : '')}, el('span', {textContent: item.name}));
       spine.dataset.name = item.name;
-      spine.style.cssText = `--c:${color};--i:${i++};--h:${{beginner: 186, intermediate: 212, advanced: 238}[item.level] + wobble}px`;
+      spine.style.cssText = `--c:${color};--i:${i++};--h:${{beginner: 146, intermediate: 163, advanced: 178}[item.level] + wobble}px`;
       return spine;
     });
-    const label = el('button', {className: 'label', textContent: short, title: topic, 'aria-label': 'Topic: ' + topic, onclick: () => go({...blank(), category: state.category === topic ? '' : topic})});
+    const label = el('button', {className: 'label', title: topic, 'aria-label': 'Topic: ' + topic, onclick: () => go({...blank(), category: state.category === topic ? '' : topic})}, el('b', {textContent: short}));
     label.dataset.topic = topic;
     const group = el('div', {className: 'group'}, el('div', {className: 'books', 'aria-hidden': 'true'}, ...books), label);
     group.style.setProperty('--n', items.length);
-    return group;
-  }));
+    board.push(group);
+  }
+  $('shelf').append(...boards.map(groups => el('div', {className: 'board'}, el('div', {className: 'row'}, ...groups))));
 }
 function showCard(name) {
   const find = () => [...document.querySelectorAll('.card')].find(node => node.dataset.name === name);
@@ -487,8 +581,8 @@ function showCard(name) {
 
 drawShelf();
 $('tasks').append(...Object.keys(TASKS).map(title => el('li', {}, guideButton(title))));
-$('row').addEventListener('click', event => { const spine = event.target.closest('.spine'); if (spine) showCard(spine.dataset.name); });
-$('row').addEventListener('mouseover', event => {
+$('shelf').addEventListener('click', event => { const spine = event.target.closest('.spine'); if (spine) showCard(spine.dataset.name); });
+$('shelf').addEventListener('mouseover', event => {
   const spine = event.target.closest('.spine'), tip = $('tip');
   tip.hidden = !spine;
   if (!spine) return;
@@ -497,25 +591,30 @@ $('row').addEventListener('mouseover', event => {
   tip.style.left = Math.max(12, Math.min(box.left + box.width / 2 - tip.offsetWidth / 2, document.documentElement.clientWidth - tip.offsetWidth - 12)) + 'px';
   tip.style.top = Math.max(8, box.top - tip.offsetHeight - 30) + 'px';
 });
-$('row').addEventListener('mouseleave', () => { $('tip').hidden = true; });
+$('shelf').addEventListener('mouseleave', () => { $('tip').hidden = true; });
 addEventListener('scroll', () => { $('tip').hidden = true; }, {passive: true});
 
 $('q').addEventListener('input', () => {
   const first = !state.q && !state.guide;
-  go(state.guide ? {...blank(), q: $('q').value} : {q: $('q').value}, !first);
+  go(state.guide || state.view === 'paths' ? {...blank(), q: $('q').value} : {q: $('q').value}, !first);
   // The bar sticks to the top, so bring the results back under it.
-  if ($('shelf').getBoundingClientRect().bottom < 0) $('browse').scrollIntoView();
+  const results = state.view === 'certificates' ? $('certView') : $('browse');
+  if (results.getBoundingClientRect().top < 0) results.scrollIntoView();
 });
 $('wipe').onclick = () => { go({q: ''}); $('q').focus(); };
-$('saved').onclick = () => go({...blank(), saved: !state.saved});
+for (const button of document.querySelectorAll('[data-view]')) button.onclick = () => {
+  const {view} = button.dataset;
+  go(view === 'saved' ? {...blank(), saved: true} : {...blank(), view});
+  scrollTo(0, 0);
+};
 addEventListener('popstate', () => { state = fromUrl(); $('q').value = state.q; render(); });
 addEventListener('keydown', event => {
   const typing = event.target === $('q');
   if (event.key === '/' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) { event.preventDefault(); $('q').focus(); $('q').select(); }
   else if (event.key === 'Escape' && typing) { state.q ? go({q: ''}) : $('q').blur(); }
-  else if (typing && event.key === 'Enter' && !event.isComposing) { event.preventDefault(); matchMedia('(hover:none)').matches ? $('q').blur() : document.querySelector('.card a')?.focus(); }
+  else if (typing && event.key === 'Enter' && !event.isComposing) { event.preventDefault(); matchMedia('(hover:none)').matches ? $('q').blur() : document.querySelector('main > section:not([hidden]) :is(.card a, .cert h4 a)')?.focus(); }
   else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-    const links = [...document.querySelectorAll('.card a')], at = links.indexOf(event.target);
+    const links = [...document.querySelectorAll('main > section:not([hidden]) :is(.card a, .cert h4 a)')], at = links.indexOf(event.target);
     if (at < 0 && !(typing && event.key === 'ArrowDown')) return;
     event.preventDefault();
     const to = at + (event.key === 'ArrowDown' ? 1 : -1);

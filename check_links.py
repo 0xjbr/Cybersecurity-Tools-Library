@@ -1,4 +1,4 @@
-"""Check every link in resources.json. Exits with 1 if any page is gone."""
+"""Check every link in resources.json and certificates.json. Exits with 1 if any page is gone."""
 import concurrent.futures as cf
 import json
 import ssl
@@ -20,7 +20,7 @@ def tls_context():
 
 
 TLS = tls_context()
-RESOURCES = Path(__file__).with_name("resources.json")
+ROOT = Path(__file__).parent
 
 
 def check(item):
@@ -40,7 +40,8 @@ def check(item):
 
 
 def main():
-    items = json.loads(RESOURCES.read_text(encoding="utf-8"))
+    items = json.loads((ROOT / "resources.json").read_text(encoding="utf-8"))
+    items += json.loads((ROOT / "certificates.json").read_text(encoding="utf-8"))["items"]
     with cf.ThreadPoolExecutor(20) as pool:
         results = list(pool.map(check, items))
     for item, (state, detail) in zip(items, results):

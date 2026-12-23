@@ -1,0 +1,409 @@
+{
+  "checked": "23 December 2026",
+  "items": [
+    {
+      "name": "Introduction to Cybersecurity",
+      "by": "Cisco",
+      "logo": "cisco",
+      "url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
+      "price": "Free",
+      "track": "Foundations",
+      "level": "beginner",
+      "proof": "Badge",
+      "about": "The basics in plain language: threats, attacks and how to protect yourself."
+    },
+    {
+      "name": "Junior Cybersecurity Analyst",
+      "by": "Cisco",
+      "logo": "cisco",
+      "url": "https://www.netacad.com/career-paths/cybersecurity",
+      "price": "Free",
+      "track": "Foundations",
+      "level": "beginner",
+      "proof": "Badge",
+      "about": "A 120-hour path through networks, endpoints and threat management. Available in Arabic."
+    },
+    {
+      "name": "NSE 1 in Cybersecurity",
+      "by": "Fortinet",
+      "logo": "fortinet",
+      "url": "https://training.fortinet.com/local/staticpage/view.php?page=nse_1",
+      "price": "Free",
+      "track": "Foundations",
+      "level": "beginner",
+      "proof": "Exam and badge",
+      "about": "Cybersecurity and cloud fundamentals with an online exam at the end. Valid for 2 years."
+    },
+    {
+      "name": "Blue Team Junior Analyst",
+      "by": "Security Blue Team",
+      "logo": "Centri",
+      "url": "https://www.centri.org/courses/blue-team-junior-analyst-pathway-bundle",
+      "price": "Free",
+      "track": "Defense",
+      "level": "beginner",
+      "proof": "Certificate",
+      "about": "Six short courses, about 30 hours: OSINT, network analysis, forensics and more."
+    },
+    {
+      "name": "Ethical Hacker",
+      "by": "Cisco",
+      "logo": "cisco",
+      "url": "https://www.netacad.com/courses/ethical-hacker",
+      "price": "Free",
+      "track": "Offense",
+      "level": "intermediate",
+      "proof": "Badge",
+      "about": "70 hours and 34 labs on finding and reporting weaknesses. Available in Arabic."
+    },
+    {
+      "name": "API Penetration Testing",
+      "by": "apisec University",
+      "logo": "apisec",
+      "url": "https://au.apisec.ai/courses/api-penetration-testing",
+      "price": "Free",
+      "track": "Web and API",
+      "level": "advanced",
+      "proof": "Certificate and badge",
+      "about": "Twelve modules on attacking APIs, from mapping them to chaining bugs.",
+      "prep": [
+        "Burp Suite"
+      ]
+    },
+    {
+      "name": "OWASP API Security Top 10 and Beyond",
+      "by": "apisec University",
+      "logo": "apisec",
+      "url": "https://au.apisec.ai/courses/owasp-api-security-top-10-and-beyond",
+      "price": "Free",
+      "track": "Web and API",
+      "level": "intermediate",
+      "proof": "Certificate and badge",
+      "about": "Each API risk with a real exploit and the fix that stops it.",
+      "prep": [
+        "OWASP Top 10"
+      ]
+    },
+    {
+      "name": "Developing Secure Software (LFD121)",
+      "by": "OpenSSF and Linux Foundation",
+      "logo": "linuxfoundation",
+      "url": "https://openssf.org/training/courses/",
+      "price": "Free",
+      "track": "Web and API",
+      "level": "beginner",
+      "proof": "Certificate",
+      "about": "14 to 18 hours for developers: design, write and test code that resists attacks.",
+      "prep": [
+        "OWASP Cheat Sheets"
+      ]
+    },
+    {
+      "name": "Vulnerability Management (VMDR)",
+      "by": "Qualys",
+      "logo": "qualys",
+      "url": "https://www.qualys.com/training/course/vmdr/",
+      "price": "Free",
+      "track": "Defense",
+      "level": "intermediate",
+      "proof": "Exam and certificate",
+      "about": "Find, rank and fix weaknesses with the Qualys platform. Videos, labs and an exam."
+    },
+    {
+      "name": "Operationalizing MITRE ATT&CK",
+      "by": "AttackIQ Academy",
+      "logo": "AttackIQ",
+      "url": "https://www.academy.attackiq.com/courses/foundations-of-operationalizing-mitre-attck",
+      "price": "Free",
+      "track": "Defense",
+      "level": "beginner",
+      "proof": "Certificate and badge",
+      "about": "Turn the ATT&CK framework into tests and detections you can use at work.",
+      "prep": [
+        "MITRE ATT&CK"
+      ]
+    },
+    {
+      "name": "Security Operations Analyst (SC-200)",
+      "by": "Microsoft",
+      "logo": "microsoft",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/",
+      "price": "About $165",
+      "track": "Defense",
+      "level": "intermediate",
+      "proof": "Exam",
+      "about": "Investigate and respond to threats with Microsoft Sentinel and Defender.",
+      "note": "The price depends on your country."
+    },
+    {
+      "name": "Certified in Cybersecurity (CC)",
+      "by": "ISC2",
+      "logo": "isc2",
+      "url": "https://www.isc2.org/certifications/cc",
+      "price": "$199",
+      "track": "Foundations",
+      "level": "beginner",
+      "proof": "Exam",
+      "about": "An entry-level exam from the organization behind CISSP. No experience needed.",
+      "prep": [
+        "Professor Messer"
+      ],
+      "note": "No longer free: the free program closed in May 2026. Already have a code? Use it by 31 December 2026."
+    },
+    {
+      "name": "Certified Defensive Security Analyst (CDSA)",
+      "by": "Hack The Box",
+      "logo": "hackthebox",
+      "url": "https://academy.hackthebox.com/preview/certifications/htb-certified-defensive-security-analyst",
+      "price": "$210",
+      "track": "Defense",
+      "level": "intermediate",
+      "proof": "Practical exam",
+      "about": "Investigate real incidents and write a professional report.",
+      "prep": [
+        "CyberDefenders"
+      ],
+      "note": "You must also finish the SOC Analyst path, which needs a subscription."
+    },
+    {
+      "name": "Certified Penetration Testing Specialist (CPTS)",
+      "by": "Hack The Box",
+      "logo": "hackthebox",
+      "url": "https://academy.hackthebox.com/preview/certifications/htb-certified-penetration-testing-specialist",
+      "price": "$210",
+      "track": "Offense",
+      "level": "intermediate",
+      "proof": "Practical exam",
+      "about": "Attack a realistic company network and write a professional report.",
+      "prep": [
+        "Hack The Box"
+      ],
+      "note": "You must also finish the Penetration Tester path, which needs a subscription."
+    },
+    {
+      "name": "Junior Penetration Tester (eJPT)",
+      "by": "INE Security",
+      "logo": "INE",
+      "url": "https://ine.com/security/certifications/ejpt-certification",
+      "price": "About $249",
+      "track": "Offense",
+      "level": "beginner",
+      "proof": "Practical exam",
+      "about": "A friendly first hands-on hacking exam, with one free retake.",
+      "prep": [
+        "TryHackMe"
+      ],
+      "note": "You also need an INE subscription."
+    },
+    {
+      "name": "CCNA Cybersecurity",
+      "by": "Cisco",
+      "logo": "cisco",
+      "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccnacbr.html",
+      "price": "$300",
+      "track": "Defense",
+      "level": "intermediate",
+      "proof": "Exam",
+      "about": "Security monitoring and analysis for SOC teams. Formerly CyberOps Associate.",
+      "prep": [
+        "Cisco Networking Academy",
+        "Wireshark"
+      ]
+    },
+    {
+      "name": "AWS Certified Security - Specialty",
+      "by": "Amazon Web Services",
+      "logo": "AWS",
+      "url": "https://aws.amazon.com/certification/certified-security-specialty/",
+      "price": "$300",
+      "track": "Cloud",
+      "level": "advanced",
+      "proof": "Exam",
+      "about": "Protect data, accounts and workloads on AWS.",
+      "prep": [
+        "flAWS",
+        "Prowler"
+      ]
+    },
+    {
+      "name": "Security Analyst Level 1 (SAL1)",
+      "by": "TryHackMe",
+      "logo": "tryhackme",
+      "url": "https://tryhackme.com/certification/security-analyst-level-1",
+      "price": "About $349",
+      "track": "Defense",
+      "level": "beginner",
+      "proof": "Practical exam",
+      "about": "Handle alerts in a simulated SOC and report what you find.",
+      "prep": [
+        "TryHackMe",
+        "LetsDefend"
+      ]
+    },
+    {
+      "name": "Security+",
+      "by": "CompTIA",
+      "logo": "comptia",
+      "url": "https://www.comptia.org/en-us/certifications/security/",
+      "price": "About $439",
+      "track": "Foundations",
+      "level": "beginner",
+      "proof": "Exam",
+      "about": "The best-known first security exam. It covers a little of everything.",
+      "prep": [
+        "Professor Messer"
+      ],
+      "note": "A new version, V8, came out in November 2026. Check which one your course teaches."
+    },
+    {
+      "name": "CySA+",
+      "by": "CompTIA",
+      "logo": "comptia",
+      "url": "https://www.comptia.org/en-us/certifications/cybersecurity-analyst/",
+      "price": "About $439",
+      "track": "Defense",
+      "level": "intermediate",
+      "proof": "Exam",
+      "about": "Threat detection, vulnerability management and incident response.",
+      "prep": [
+        "LetsDefend"
+      ],
+      "note": "The current version is V4."
+    },
+    {
+      "name": "PenTest+",
+      "by": "CompTIA",
+      "logo": "comptia",
+      "url": "https://www.comptia.org/en-us/certifications/pentest/",
+      "price": "About $439",
+      "track": "Offense",
+      "level": "intermediate",
+      "proof": "Exam",
+      "about": "Plan, run and report a penetration test.",
+      "prep": [
+        "TryHackMe"
+      ]
+    },
+    {
+      "name": "Practical Network Penetration Tester (PNPT)",
+      "by": "TCM Security",
+      "logo": "TCM",
+      "url": "https://certifications.tcm-sec.com/pnpt/",
+      "price": "About $499",
+      "track": "Offense",
+      "level": "intermediate",
+      "proof": "Practical exam",
+      "about": "Five days of hacking a network, then you present your findings live.",
+      "prep": [
+        "OSINT Framework"
+      ]
+    },
+    {
+      "name": "Blue Team Level 1 (BTL1)",
+      "by": "Security Blue Team",
+      "logo": "Centri",
+      "url": "https://www.centri.org/certifications/blue-team-level-1",
+      "price": "£399",
+      "track": "Defense",
+      "level": "beginner",
+      "proof": "Practical exam",
+      "about": "Training plus a 24-hour incident response exam, with one free retake.",
+      "prep": [
+        "LetsDefend",
+        "CyberDefenders"
+      ]
+    },
+    {
+      "name": "Certified Red Team Operator (CRTO)",
+      "by": "Zero-Point Security",
+      "logo": "Zero-Point",
+      "url": "https://www.zeropointsecurity.co.uk/course/red-team-ops",
+      "price": "About £399",
+      "track": "Offense",
+      "level": "advanced",
+      "proof": "Practical exam",
+      "about": "Red team skills against a Windows network. Retakes are free."
+    },
+    {
+      "name": "CISSP",
+      "by": "ISC2",
+      "logo": "isc2",
+      "url": "https://www.isc2.org/certifications/cissp",
+      "price": "$749",
+      "track": "Governance",
+      "level": "advanced",
+      "proof": "Exam",
+      "about": "The well-known exam for experienced security professionals and leaders.",
+      "prep": [
+        "Security Certification Roadmap"
+      ],
+      "note": "Needs several years of work experience."
+    },
+    {
+      "name": "CISA",
+      "by": "ISACA",
+      "logo": "ISACA",
+      "url": "https://www.isaca.org/credentialing/cisa",
+      "price": "$760",
+      "track": "Governance",
+      "level": "advanced",
+      "proof": "Exam",
+      "about": "For people who audit information systems. $575 for ISACA members.",
+      "note": "Needs work experience. The application costs another $50."
+    },
+    {
+      "name": "CISM",
+      "by": "ISACA",
+      "logo": "ISACA",
+      "url": "https://www.isaca.org/credentialing/cism",
+      "price": "$760",
+      "track": "Governance",
+      "level": "advanced",
+      "proof": "Exam",
+      "about": "For people who manage a security program. $575 for ISACA members.",
+      "note": "Needs work experience. The application costs another $50."
+    },
+    {
+      "name": "Security Essentials (GSEC)",
+      "by": "GIAC",
+      "logo": "GIAC",
+      "url": "https://www.giac.org/certifications/security-essentials-gsec/",
+      "price": "$999",
+      "track": "Foundations",
+      "level": "intermediate",
+      "proof": "Exam",
+      "about": "Broad hands-on security knowledge, from the group behind SANS training.",
+      "note": "The training course is sold separately."
+    },
+    {
+      "name": "OSCP+ with PEN-200",
+      "by": "OffSec",
+      "logo": "OffSec",
+      "url": "https://www.offsec.com/courses/pen-200/",
+      "price": "$1,749",
+      "track": "Offense",
+      "level": "advanced",
+      "proof": "Practical exam",
+      "about": "The famous 24-hour penetration testing exam, with the course and 90 days of labs.",
+      "prep": [
+        "Hack The Box"
+      ],
+      "note": "The exam alone is $1,699."
+    },
+    {
+      "name": "Burp Suite Certified Practitioner",
+      "by": "PortSwigger",
+      "logo": "portswigger",
+      "url": "https://portswigger.net/web-security/certification",
+      "price": "See website",
+      "track": "Web and API",
+      "level": "advanced",
+      "proof": "Practical exam",
+      "about": "Find and exploit web bugs against the clock. All the training is free.",
+      "prep": [
+        "PortSwigger Web Security Academy"
+      ],
+      "note": "You also need a Burp Suite Professional license."
+    }
+  ]
+}

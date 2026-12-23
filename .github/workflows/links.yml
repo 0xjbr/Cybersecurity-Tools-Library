@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [resources.json, check_links.py]
+    paths: [resources.json, certificates.json, check_links.py]
 
 permissions:
   contents: read

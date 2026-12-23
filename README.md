@@ -13,6 +13,7 @@
 - **Search and filter** by topic, level, cost, and whether it runs online or needs a download. Press `/` to search.
 - **Follow a path:** start from zero, web bug hunter, SOC analyst or OSINT investigator. Tick off steps as you go.
 - **Save** what you want to come back to. It stays in your browser: no account, no tracking.
+- **Compare certificates:** free ones first, then paid exams with their prices.
 - **Links are checked every week.**
 
 Use security tools only on systems you own or have written permission to test.
@@ -163,11 +164,57 @@ Use security tools only on systems you own or have written permission to test.
 | [Darknet Diaries](https://darknetdiaries.com) | True stories from the dark side of the internet. | Beginner | Free | Read or watch |
 | [r/netsec](https://www.reddit.com/r/netsec/) | Technical security research, moderated. | Advanced | Free | Read or watch |
 
+## Certificates
+
+Prices were checked on 23 December 2026 and change by country. "About" means the price came from sellers and guides, not from the provider's own page.
+
+### Free
+
+| Certificate | From | Price | Level | You get |
+|---|---|---|---|---|
+| [Introduction to Cybersecurity](https://www.netacad.com/courses/introduction-to-cybersecurity) | Cisco | Free | Beginner | Badge |
+| [Junior Cybersecurity Analyst](https://www.netacad.com/career-paths/cybersecurity) | Cisco | Free | Beginner | Badge |
+| [NSE 1 in Cybersecurity](https://training.fortinet.com/local/staticpage/view.php?page=nse_1) | Fortinet | Free | Beginner | Exam and badge |
+| [Blue Team Junior Analyst](https://www.centri.org/courses/blue-team-junior-analyst-pathway-bundle) | Security Blue Team | Free | Beginner | Certificate |
+| [Ethical Hacker](https://www.netacad.com/courses/ethical-hacker) | Cisco | Free | Intermediate | Badge |
+| [API Penetration Testing](https://au.apisec.ai/courses/api-penetration-testing) | apisec University | Free | Advanced | Certificate and badge |
+| [OWASP API Security Top 10 and Beyond](https://au.apisec.ai/courses/owasp-api-security-top-10-and-beyond) | apisec University | Free | Intermediate | Certificate and badge |
+| [Developing Secure Software (LFD121)](https://openssf.org/training/courses/) | OpenSSF and Linux Foundation | Free | Beginner | Certificate |
+| [Vulnerability Management (VMDR)](https://www.qualys.com/training/course/vmdr/) | Qualys | Free | Intermediate | Exam and certificate |
+| [Operationalizing MITRE ATT&CK](https://www.academy.attackiq.com/courses/foundations-of-operationalizing-mitre-attck) | AttackIQ Academy | Free | Beginner | Certificate and badge |
+
+### Paid
+
+| Certificate | From | Price | Level | You get |
+|---|---|---|---|---|
+| [Security Operations Analyst (SC-200)](https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/) | Microsoft | About $165 | Intermediate | Exam |
+| [Certified in Cybersecurity (CC)](https://www.isc2.org/certifications/cc) | ISC2 | $199 | Beginner | Exam |
+| [Certified Defensive Security Analyst (CDSA)](https://academy.hackthebox.com/preview/certifications/htb-certified-defensive-security-analyst) | Hack The Box | $210 | Intermediate | Practical exam |
+| [Certified Penetration Testing Specialist (CPTS)](https://academy.hackthebox.com/preview/certifications/htb-certified-penetration-testing-specialist) | Hack The Box | $210 | Intermediate | Practical exam |
+| [Junior Penetration Tester (eJPT)](https://ine.com/security/certifications/ejpt-certification) | INE Security | About $249 | Beginner | Practical exam |
+| [CCNA Cybersecurity](https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccnacbr.html) | Cisco | $300 | Intermediate | Exam |
+| [AWS Certified Security - Specialty](https://aws.amazon.com/certification/certified-security-specialty/) | Amazon Web Services | $300 | Advanced | Exam |
+| [Security Analyst Level 1 (SAL1)](https://tryhackme.com/certification/security-analyst-level-1) | TryHackMe | About $349 | Beginner | Practical exam |
+| [Security+](https://www.comptia.org/en-us/certifications/security/) | CompTIA | About $439 | Beginner | Exam |
+| [CySA+](https://www.comptia.org/en-us/certifications/cybersecurity-analyst/) | CompTIA | About $439 | Intermediate | Exam |
+| [PenTest+](https://www.comptia.org/en-us/certifications/pentest/) | CompTIA | About $439 | Intermediate | Exam |
+| [Practical Network Penetration Tester (PNPT)](https://certifications.tcm-sec.com/pnpt/) | TCM Security | About $499 | Intermediate | Practical exam |
+| [Blue Team Level 1 (BTL1)](https://www.centri.org/certifications/blue-team-level-1) | Security Blue Team | £399 | Beginner | Practical exam |
+| [Certified Red Team Operator (CRTO)](https://www.zeropointsecurity.co.uk/course/red-team-ops) | Zero-Point Security | About £399 | Advanced | Practical exam |
+| [CISSP](https://www.isc2.org/certifications/cissp) | ISC2 | $749 | Advanced | Exam |
+| [CISA](https://www.isaca.org/credentialing/cisa) | ISACA | $760 | Advanced | Exam |
+| [CISM](https://www.isaca.org/credentialing/cism) | ISACA | $760 | Advanced | Exam |
+| [Security Essentials (GSEC)](https://www.giac.org/certifications/security-essentials-gsec/) | GIAC | $999 | Intermediate | Exam |
+| [OSCP+ with PEN-200](https://www.offsec.com/courses/pen-200/) | OffSec | $1,749 | Advanced | Practical exam |
+| [Burp Suite Certified Practitioner](https://portswigger.net/web-security/certification) | PortSwigger | See website | Advanced | Practical exam |
+
 ## Suggest a resource
 
 [Open an issue](https://github.com/0xjbr/Cybersecurity-Tools-Library/issues/new/choose), or send a pull request: add an entry to `resources.json`, run `python build.py`, and commit the result. `keywords` is optional: extra words that search should match. A resource belongs here if it is useful, maintained and legal to use. No affiliate links.
 
-The fonts are Big Shoulders and Instrument Sans, both under the [SIL Open Font License](fonts).
+Certificates live in `certificates.json`. `logo` is a name from `logos.json`, or a short text to show instead.
+
+Logos belong to their owners and come from [Simple Icons](https://simpleicons.org). This project is not affiliated with any provider. The fonts are Big Shoulders and Instrument Sans, both under the [SIL Open Font License](fonts).
 
 ---
 

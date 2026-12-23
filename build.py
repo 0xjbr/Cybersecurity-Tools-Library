@@ -43,19 +43,44 @@ def problems(items, topics, guides):
     return found
 
 
+def certificate_problems(certificates, names):
+    found, needed = [], {"name", "by", "logo", "url", "price", "track", "level", "proof", "about"}
+    for item in certificates["items"]:
+        name = item.get("name", "?")
+        if not needed <= set(item) <= needed | {"prep", "note"}:
+            found.append(f"{name}: needs {', '.join(sorted(needed))}. Only prep and note are optional")
+            continue
+        if item["level"] not in LEVELS or not item["url"].startswith("https://"):
+            found.append(f"{name}: unknown level, or the link is not https://")
+        found += [f"{name}: no resource named {step}" for step in item.get("prep", []) if step not in names]
+    return found
+
+
 def script_json(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
-def page(items, topics, paths, tasks):
+def page(items, topics, paths, tasks, certificates, logos):
     text = (ROOT / "template.html").read_text(encoding="utf-8")
     text = text.replace("__COUNT__", str(len(items)))
-    for mark, value in {"__TOPICS__": topics, "__PATHS__": paths, "__TASKS__": tasks, "__ITEMS__": items}.items():
+    for mark, value in {"__TOPICS__": topics, "__PATHS__": paths, "__TASKS__": tasks, "__ITEMS__": items,
+                        "__CERTIFICATES__": certificates, "__LOGOS__": logos}.items():
         text = text.replace(mark, script_json(value))
     return text
 
 
-def readme(items):
+def certificate_list(certificates):
+    lines = []
+    for title, free in (("Free", True), ("Paid", False)):
+        lines += [f"### {title}", "", "| Certificate | From | Price | Level | You get |", "|---|---|---|---|---|"]
+        for i in certificates["items"]:
+            if (i["price"] == "Free") == free:
+                lines.append(f"| [{i['name']}]({i['url']}) | {i['by']} | {i['price']} | {i['level'].title()} | {i['proof']} |")
+        lines.append("")
+    return "\n".join(lines).strip()
+
+
+def readme(items, certificates):
     categories = list(dict.fromkeys(item["category"] for item in items))
     lines = []
     for category in categories:
@@ -66,16 +91,20 @@ def readme(items):
                 lines.append(f"| [{i['name']}]({i['url']}) | {about} | {i['level'].title()} | {COSTS[i['cost']]} | {KINDS[i['kind']]} |")
         lines.append("")
     text = (ROOT / "README.template.md").read_text(encoding="utf-8")
-    return text.replace("__COUNT__", str(len(items))).replace("__LIST__", "\n".join(lines).strip())
+    return text.replace("__COUNT__", str(len(items))).replace("__LIST__", "\n".join(lines).strip()) \
+        .replace("__CERTIFICATES__", certificate_list(certificates)).replace("__CHECKED__", certificates["checked"])
 
 
 def main():
     items, topics, paths, tasks = (load(f"{name}.json") for name in ("resources", "topics", "paths", "tasks"))
+    certificates, logos = load("certificates.json"), load("logos.json")
     found = problems(items, topics, [*paths.items(), *tasks.items()])
+    found += certificate_problems(certificates, {item["name"] for item in items})
     if found:
         sys.exit("\n".join(found))
     stale = []
-    for name, text in {"index.html": page(items, topics, paths, tasks), "README.md": readme(items)}.items():
+    for name, text in {"index.html": page(items, topics, paths, tasks, certificates, logos),
+                       "README.md": readme(items, certificates)}.items():
         file = ROOT / name
         if "--check" in sys.argv:
             if not file.exists() or file.read_text(encoding="utf-8") != text:
@@ -84,7 +113,7 @@ def main():
             file.write_text(text, encoding="utf-8", newline="\n")
     if stale:
         sys.exit(f"Out of date: {', '.join(stale)}. Run: python build.py")
-    print(f"{len(items)} resources, {len(paths)} paths, {len(tasks)} tasks: OK")
+    print(f"{len(items)} resources, {len(paths)} paths, {len(tasks)} tasks, {len(certificates['items'])} certificates: OK")
 
 
 if __name__ == "__main__":
