@@ -5,7 +5,9 @@
     "category": "Hands-on practice",
     "level": "beginner",
     "cost": "freemium",
-    "about": "Guided rooms that run in the browser. The easiest place to start."
+    "kind": "online",
+    "about": "Guided rooms that run in the browser. The easiest place to start.",
+    "keywords": "ctf rooms training labs"
   },
   {
     "name": "Hack The Box",
@@ -13,7 +15,9 @@
     "category": "Hands-on practice",
     "level": "intermediate",
     "cost": "freemium",
-    "about": "Realistic machines and challenges to break into."
+    "kind": "online",
+    "about": "Realistic machines and challenges to break into.",
+    "keywords": "htb ctf pentest machines"
   },
   {
     "name": "PortSwigger Web Security Academy",
@@ -21,7 +25,9 @@
     "category": "Hands-on practice",
     "level": "beginner",
     "cost": "free",
-    "about": "Web hacking lessons with a live lab for every bug class."
+    "kind": "online",
+    "about": "Web hacking lessons with a live lab for every bug class.",
+    "keywords": "burp xss sqli csrf ssrf"
   },
   {
     "name": "OverTheWire",
@@ -29,7 +35,9 @@
     "category": "Hands-on practice",
     "level": "beginner",
     "cost": "free",
-    "about": "Learn Linux and security basics over SSH. Start with Bandit."
+    "kind": "online",
+    "about": "Learn Linux and security basics over SSH. Start with Bandit.",
+    "keywords": "bandit linux wargame ctf"
   },
   {
     "name": "pwn.college",
@@ -37,7 +45,9 @@
     "category": "Hands-on practice",
     "level": "intermediate",
     "cost": "free",
-    "about": "University course on binary exploitation with in-browser challenges."
+    "kind": "online",
+    "about": "University course on binary exploitation with in-browser challenges.",
+    "keywords": "pwn reverse engineering ctf"
   },
   {
     "name": "CryptoHack",
@@ -45,7 +55,9 @@
     "category": "Hands-on practice",
     "level": "intermediate",
     "cost": "free",
-    "about": "Learn cryptography by breaking it."
+    "kind": "online",
+    "about": "Learn cryptography by breaking it.",
+    "keywords": "crypto cipher rsa aes ctf"
   },
   {
     "name": "Root-Me",
@@ -53,7 +65,9 @@
     "category": "Hands-on practice",
     "level": "intermediate",
     "cost": "freemium",
-    "about": "Hundreds of challenges across every security topic."
+    "kind": "online",
+    "about": "Hundreds of challenges across every security topic.",
+    "keywords": "ctf"
   },
   {
     "name": "CyberDefenders",
@@ -61,7 +75,9 @@
     "category": "Hands-on practice",
     "level": "intermediate",
     "cost": "freemium",
-    "about": "Blue-team labs built on real evidence files."
+    "kind": "online",
+    "about": "Blue-team labs built on real evidence files.",
+    "keywords": "soc forensics dfir pcap ctf"
   },
   {
     "name": "LetsDefend",
@@ -69,7 +85,9 @@
     "category": "Hands-on practice",
     "level": "beginner",
     "cost": "freemium",
-    "about": "Practice working alerts as a SOC analyst."
+    "kind": "online",
+    "about": "Practice working alerts as a SOC analyst.",
+    "keywords": "blue team siem alerts"
   },
   {
     "name": "OWASP Juice Shop",
@@ -77,7 +95,9 @@
     "category": "Hands-on practice",
     "level": "beginner",
     "cost": "free",
-    "about": "A deliberately broken shop you can run and attack safely."
+    "kind": "download",
+    "about": "A deliberately broken shop you can run and attack safely.",
+    "keywords": "vulnerable web app target xss sqli"
   },
   {
     "name": "CTFtime",
@@ -85,7 +105,9 @@
     "category": "Hands-on practice",
     "level": "intermediate",
     "cost": "free",
-    "about": "Calendar of CTF competitions, with write-ups."
+    "kind": "read",
+    "about": "Calendar of CTF competitions, with write-ups.",
+    "keywords": "capture the flag events teams"
   },
   {
     "name": "OSINT Framework",
@@ -93,6 +115,7 @@
     "category": "OSINT & recon",
     "level": "beginner",
     "cost": "free",
+    "kind": "online",
     "about": "A clickable map of OSINT sources by topic."
   },
   {
@@ -101,7 +124,9 @@
     "category": "OSINT & recon",
     "level": "intermediate",
     "cost": "freemium",
-    "about": "Search engine for internet-connected devices."
+    "kind": "online",
+    "about": "Search engine for internet-connected devices.",
+    "keywords": "iot camera ip port scanner"
   },
   {
     "name": "Censys",
@@ -109,7 +134,9 @@
     "category": "OSINT & recon",
     "level": "intermediate",
     "cost": "freemium",
-    "about": "Search hosts and certificates across the internet."
+    "kind": "online",
+    "about": "Search hosts and certificates across the internet.",
+    "keywords": "ip dns port certificate"
   },
   {
     "name": "crt.sh",
@@ -117,7 +144,9 @@
     "category": "OSINT & recon",
     "level": "beginner",
     "cost": "free",
-    "about": "Find a domain's certificates, and often its subdomains."
+    "kind": "online",
+    "about": "Find a domain's certificates, and often its subdomains.",
+    "keywords": "dns subdomain ssl tls domain"
   },
   {
     "name": "Have I Been Pwned",
@@ -125,7 +154,9 @@
     "category": "OSINT & recon",
     "level": "beginner",
     "cost": "free",
-    "about": "Check whether your email appears in known breaches."
+    "kind": "online",
+    "about": "Check whether your email appears in known breaches.",
+    "keywords": "password leak breach data"
   },
   {
     "name": "Wayback Machine",
@@ -133,7 +164,9 @@
     "category": "OSINT & recon",
     "level": "beginner",
     "cost": "free",
-    "about": "See how a page looked in the past."
+    "kind": "online",
+    "about": "See how a page looked in the past.",
+    "keywords": "archive history deleted page"
   },
   {
     "name": "DNSDumpster",
@@ -141,7 +174,9 @@
     "category": "OSINT & recon",
     "level": "beginner",
     "cost": "free",
-    "about": "Map a domain's DNS records and hosts."
+    "kind": "online",
+    "about": "Map a domain's DNS records and hosts.",
+    "keywords": "subdomain domain recon"
   },
   {
     "name": "urlscan.io",
@@ -149,7 +184,9 @@
     "category": "OSINT & recon",
     "level": "beginner",
     "cost": "freemium",
-    "about": "Open a suspicious link safely and see what it loads."
+    "kind": "online",
+    "about": "Open a suspicious link safely and see what it loads.",
+    "keywords": "url scanner screenshot"
   },
   {
     "name": "Bellingcat Toolkit",
@@ -157,6 +194,7 @@
     "category": "OSINT & recon",
     "level": "intermediate",
     "cost": "free",
+    "kind": "read",
     "about": "Investigation tools picked by working researchers."
   },
   {
@@ -165,7 +203,9 @@
     "category": "OSINT & recon",
     "level": "intermediate",
     "cost": "free",
-    "about": "Discover an organization's external attack surface."
+    "kind": "download",
+    "about": "Discover an organization's external attack surface.",
+    "keywords": "dns subdomain enumeration recon"
   },
   {
     "name": "Sherlock",
@@ -173,7 +213,9 @@
     "category": "OSINT & recon",
     "level": "beginner",
     "cost": "free",
-    "about": "Look for a username across many sites."
+    "kind": "download",
+    "about": "Look for a username across many sites.",
+    "keywords": "social media account"
   },
   {
     "name": "Burp Suite",
@@ -181,7 +223,9 @@
     "category": "Web security",
     "level": "beginner",
     "cost": "freemium",
-    "about": "Intercept and change web traffic. The standard web testing tool."
+    "kind": "download",
+    "about": "Intercept and change web traffic. The standard web testing tool.",
+    "keywords": "proxy xss pentest interceptor"
   },
   {
     "name": "ZAP",
@@ -189,7 +233,9 @@
     "category": "Web security",
     "level": "beginner",
     "cost": "free",
-    "about": "Open-source web proxy and scanner."
+    "kind": "download",
+    "about": "Open-source web proxy and scanner.",
+    "keywords": "xss vulnerability scanner pentest"
   },
   {
     "name": "OWASP Top 10",
@@ -197,7 +243,9 @@
     "category": "Web security",
     "level": "beginner",
     "cost": "free",
-    "about": "The most critical web application risks, explained."
+    "kind": "read",
+    "about": "The most critical web application risks, explained.",
+    "keywords": "xss injection vulnerabilities"
   },
   {
     "name": "OWASP Cheat Sheets",
@@ -205,7 +253,9 @@
     "category": "Web security",
     "level": "intermediate",
     "cost": "free",
-    "about": "Short, practical guides to building things securely."
+    "kind": "read",
+    "about": "Short, practical guides to building things securely.",
+    "keywords": "secure coding xss password"
   },
   {
     "name": "OWASP Testing Guide",
@@ -213,7 +263,9 @@
     "category": "Web security",
     "level": "intermediate",
     "cost": "free",
-    "about": "A full checklist for testing web applications."
+    "kind": "read",
+    "about": "A full checklist for testing web applications.",
+    "keywords": "pentest wstg"
   },
   {
     "name": "ffuf",
@@ -221,7 +273,9 @@
     "category": "Web security",
     "level": "intermediate",
     "cost": "free",
-    "about": "Fast fuzzer for hidden paths and parameters."
+    "kind": "download",
+    "about": "Fast fuzzer for hidden paths and parameters.",
+    "keywords": "directory brute force fuzzing"
   },
   {
     "name": "sqlmap",
@@ -229,7 +283,9 @@
     "category": "Web security",
     "level": "intermediate",
     "cost": "free",
-    "about": "Detect and test SQL injection."
+    "kind": "download",
+    "about": "Detect and test SQL injection.",
+    "keywords": "sqli database"
   },
   {
     "name": "Nuclei",
@@ -237,7 +293,9 @@
     "category": "Web security",
     "level": "intermediate",
     "cost": "free",
-    "about": "Scan for known issues using community templates."
+    "kind": "download",
+    "about": "Scan for known issues using community templates.",
+    "keywords": "vulnerability scanner cve"
   },
   {
     "name": "PayloadsAllTheThings",
@@ -245,7 +303,9 @@
     "category": "Web security",
     "level": "intermediate",
     "cost": "free",
-    "about": "Payloads and bypasses for each bug class."
+    "kind": "read",
+    "about": "Payloads and bypasses for each bug class.",
+    "keywords": "xss sqli cheat sheet"
   },
   {
     "name": "SecLists",
@@ -253,7 +313,9 @@
     "category": "Web security",
     "level": "beginner",
     "cost": "free",
-    "about": "Wordlists for usernames, paths, payloads and more."
+    "kind": "download",
+    "about": "Wordlists for usernames, paths, payloads and more.",
+    "keywords": "password list brute force"
   },
   {
     "name": "CSP Evaluator",
@@ -261,7 +323,9 @@
     "category": "Web security",
     "level": "intermediate",
     "cost": "free",
-    "about": "Check a Content Security Policy for weak spots."
+    "kind": "online",
+    "about": "Check a Content Security Policy for weak spots.",
+    "keywords": "xss headers"
   },
   {
     "name": "Nmap",
@@ -269,7 +333,9 @@
     "category": "Network",
     "level": "beginner",
     "cost": "free",
-    "about": "Find hosts, open ports and services."
+    "kind": "download",
+    "about": "Find hosts, open ports and services.",
+    "keywords": "port scanner scan network ping"
   },
   {
     "name": "Wireshark",
@@ -277,7 +343,9 @@
     "category": "Network",
     "level": "beginner",
     "cost": "free",
-    "about": "Capture and read network traffic."
+    "kind": "download",
+    "about": "Capture and read network traffic.",
+    "keywords": "packet sniffer pcap dns http wifi"
   },
   {
     "name": "tcpdump",
@@ -285,7 +353,9 @@
     "category": "Network",
     "level": "intermediate",
     "cost": "free",
-    "about": "Packet capture from the command line."
+    "kind": "download",
+    "about": "Packet capture from the command line.",
+    "keywords": "packet sniffer pcap linux"
   },
   {
     "name": "Zeek",
@@ -293,7 +363,9 @@
     "category": "Network",
     "level": "advanced",
     "cost": "free",
-    "about": "Turn network traffic into detailed security logs."
+    "kind": "download",
+    "about": "Turn network traffic into detailed security logs.",
+    "keywords": "nsm ids logs pcap"
   },
   {
     "name": "Suricata",
@@ -301,7 +373,9 @@
     "category": "Network",
     "level": "advanced",
     "cost": "free",
-    "about": "Network intrusion detection and prevention."
+    "kind": "download",
+    "about": "Network intrusion detection and prevention.",
+    "keywords": "ids ips firewall rules"
   },
   {
     "name": "Practice packet captures",
@@ -309,7 +383,9 @@
     "category": "Network",
     "level": "intermediate",
     "cost": "free",
-    "about": "Real malware traffic with exercises. Files are live malware, so use a lab."
+    "kind": "download",
+    "about": "Real malware traffic with exercises. Files are live malware, so use a lab.",
+    "keywords": "pcap wireshark"
   },
   {
     "name": "Ghidra",
@@ -317,7 +393,9 @@
     "category": "Reverse engineering & malware",
     "level": "intermediate",
     "cost": "free",
-    "about": "Disassembler and decompiler from the NSA."
+    "kind": "download",
+    "about": "Disassembler and decompiler from the NSA.",
+    "keywords": "binary exe decompile"
   },
   {
     "name": "x64dbg",
@@ -325,7 +403,9 @@
     "category": "Reverse engineering & malware",
     "level": "intermediate",
     "cost": "free",
-    "about": "Windows debugger for 32 and 64-bit programs."
+    "kind": "download",
+    "about": "Windows debugger for 32 and 64-bit programs.",
+    "keywords": "exe binary debug"
   },
   {
     "name": "radare2",
@@ -333,7 +413,9 @@
     "category": "Reverse engineering & malware",
     "level": "advanced",
     "cost": "free",
-    "about": "Command-line reverse engineering framework."
+    "kind": "download",
+    "about": "Command-line reverse engineering framework.",
+    "keywords": "binary disassembler"
   },
   {
     "name": "ANY.RUN",
@@ -341,7 +423,9 @@
     "category": "Reverse engineering & malware",
     "level": "beginner",
     "cost": "freemium",
-    "about": "Interactive online malware sandbox."
+    "kind": "online",
+    "about": "Interactive online malware sandbox.",
+    "keywords": "virus file analysis"
   },
   {
     "name": "VirusTotal",
@@ -349,7 +433,9 @@
     "category": "Reverse engineering & malware",
     "level": "beginner",
     "cost": "freemium",
-    "about": "Scan a file or link with many engines. Uploads are shared, so nothing private."
+    "kind": "online",
+    "about": "Scan a file or link with many engines. Uploads are shared, so nothing private.",
+    "keywords": "virus antivirus hash url"
   },
   {
     "name": "Compiler Explorer",
@@ -357,7 +443,9 @@
     "category": "Reverse engineering & malware",
     "level": "intermediate",
     "cost": "free",
-    "about": "See the assembly your code turns into."
+    "kind": "online",
+    "about": "See the assembly your code turns into.",
+    "keywords": "godbolt assembler"
   },
   {
     "name": "YARA",
@@ -365,7 +453,9 @@
     "category": "Reverse engineering & malware",
     "level": "intermediate",
     "cost": "free",
-    "about": "Write rules that identify malware families."
+    "kind": "download",
+    "about": "Write rules that identify malware families.",
+    "keywords": "virus signature detection"
   },
   {
     "name": "Autopsy",
@@ -373,7 +463,9 @@
     "category": "Forensics & incident response",
     "level": "beginner",
     "cost": "free",
-    "about": "Graphical disk forensics."
+    "kind": "download",
+    "about": "Graphical disk forensics.",
+    "keywords": "recover deleted files hard drive image"
   },
   {
     "name": "Volatility 3",
@@ -381,7 +473,9 @@
     "category": "Forensics & incident response",
     "level": "advanced",
     "cost": "free",
-    "about": "Extract evidence from memory images."
+    "kind": "download",
+    "about": "Extract evidence from memory images.",
+    "keywords": "ram dump memory"
   },
   {
     "name": "CyberChef",
@@ -389,7 +483,9 @@
     "category": "Forensics & incident response",
     "level": "beginner",
     "cost": "free",
-    "about": "Decode, decrypt and convert data in the browser."
+    "kind": "online",
+    "about": "Decode, decrypt and convert data in the browser.",
+    "keywords": "base64 hex hash encode cipher decoder"
   },
   {
     "name": "Eric Zimmerman's Tools",
@@ -397,7 +493,9 @@
     "category": "Forensics & incident response",
     "level": "intermediate",
     "cost": "free",
-    "about": "Windows forensics tools used across the industry."
+    "kind": "download",
+    "about": "Windows forensics tools used across the industry.",
+    "keywords": "registry event log artifacts"
   },
   {
     "name": "Velociraptor",
@@ -405,7 +503,9 @@
     "category": "Forensics & incident response",
     "level": "advanced",
     "cost": "free",
-    "about": "Hunt and collect evidence across many machines."
+    "kind": "download",
+    "about": "Hunt and collect evidence across many machines.",
+    "keywords": "endpoint edr dfir"
   },
   {
     "name": "The DFIR Report",
@@ -413,7 +513,9 @@
     "category": "Forensics & incident response",
     "level": "intermediate",
     "cost": "freemium",
-    "about": "Real intrusions, step by step."
+    "kind": "read",
+    "about": "Real intrusions, step by step.",
+    "keywords": "ransomware incident"
   },
   {
     "name": "MITRE ATT&CK",
@@ -421,7 +523,9 @@
     "category": "Detection & threat intel",
     "level": "intermediate",
     "cost": "free",
-    "about": "The shared map of attacker techniques."
+    "kind": "read",
+    "about": "The shared map of attacker techniques.",
+    "keywords": "ttp tactics framework"
   },
   {
     "name": "CISA KEV Catalog",
@@ -429,7 +533,9 @@
     "category": "Detection & threat intel",
     "level": "beginner",
     "cost": "free",
-    "about": "Vulnerabilities known to be exploited. Patch these first."
+    "kind": "online",
+    "about": "Vulnerabilities known to be exploited. Patch these first.",
+    "keywords": "cve exploited patch"
   },
   {
     "name": "NVD",
@@ -437,7 +543,9 @@
     "category": "Detection & threat intel",
     "level": "beginner",
     "cost": "free",
-    "about": "Details and scores for published CVEs."
+    "kind": "online",
+    "about": "Details and scores for published CVEs.",
+    "keywords": "cve cvss vulnerability"
   },
   {
     "name": "Sigma",
@@ -445,7 +553,9 @@
     "category": "Detection & threat intel",
     "level": "intermediate",
     "cost": "free",
-    "about": "Detection rules that work across SIEM products."
+    "kind": "download",
+    "about": "Detection rules that work across SIEM products.",
+    "keywords": "siem rules"
   },
   {
     "name": "Wazuh",
@@ -453,7 +563,9 @@
     "category": "Detection & threat intel",
     "level": "intermediate",
     "cost": "free",
-    "about": "Open-source SIEM and endpoint monitoring. Good for a home lab."
+    "kind": "download",
+    "about": "Open-source SIEM and endpoint monitoring. Good for a home lab.",
+    "keywords": "siem edr logs"
   },
   {
     "name": "MISP",
@@ -461,7 +573,9 @@
     "category": "Detection & threat intel",
     "level": "advanced",
     "cost": "free",
-    "about": "Share and store threat intelligence."
+    "kind": "download",
+    "about": "Share and store threat intelligence.",
+    "keywords": "ioc sharing"
   },
   {
     "name": "abuse.ch",
@@ -469,7 +583,9 @@
     "category": "Detection & threat intel",
     "level": "intermediate",
     "cost": "free",
-    "about": "Community feeds of malware, botnets and bad URLs."
+    "kind": "online",
+    "about": "Community feeds of malware, botnets and bad URLs.",
+    "keywords": "ioc feed"
   },
   {
     "name": "Exploit Database",
@@ -477,7 +593,9 @@
     "category": "Detection & threat intel",
     "level": "intermediate",
     "cost": "free",
-    "about": "Archive of public exploits, useful for verifying exposure."
+    "kind": "online",
+    "about": "Archive of public exploits, useful for verifying exposure.",
+    "keywords": "cve searchsploit poc"
   },
   {
     "name": "Hashcat",
@@ -485,7 +603,9 @@
     "category": "Passwords & crypto",
     "level": "intermediate",
     "cost": "free",
-    "about": "Fast password recovery on the GPU."
+    "kind": "download",
+    "about": "Fast password recovery on the GPU.",
+    "keywords": "crack hash cracker"
   },
   {
     "name": "John the Ripper",
@@ -493,7 +613,9 @@
     "category": "Passwords & crypto",
     "level": "intermediate",
     "cost": "free",
-    "about": "Password auditing for many hash types."
+    "kind": "download",
+    "about": "Password auditing for many hash types.",
+    "keywords": "crack hash cracker"
   },
   {
     "name": "Bitwarden",
@@ -501,7 +623,9 @@
     "category": "Passwords & crypto",
     "level": "beginner",
     "cost": "freemium",
-    "about": "Open-source password manager. Use one before anything else here."
+    "kind": "download",
+    "about": "Open-source password manager. Use one before anything else here.",
+    "keywords": "vault 2fa"
   },
   {
     "name": "SSL Labs Server Test",
@@ -509,7 +633,9 @@
     "category": "Passwords & crypto",
     "level": "beginner",
     "cost": "free",
-    "about": "Grade a site's TLS setup."
+    "kind": "online",
+    "about": "Grade a site's TLS setup.",
+    "keywords": "https certificate scanner"
   },
   {
     "name": "flAWS",
@@ -517,7 +643,9 @@
     "category": "Cloud & containers",
     "level": "beginner",
     "cost": "free",
-    "about": "Learn common AWS mistakes by exploiting them."
+    "kind": "online",
+    "about": "Learn common AWS mistakes by exploiting them.",
+    "keywords": "s3 amazon"
   },
   {
     "name": "CloudGoat",
@@ -525,7 +653,9 @@
     "category": "Cloud & containers",
     "level": "advanced",
     "cost": "free",
-    "about": "Vulnerable AWS setups to deploy in your own account."
+    "kind": "download",
+    "about": "Vulnerable AWS setups to deploy in your own account.",
+    "keywords": "amazon iam"
   },
   {
     "name": "Prowler",
@@ -533,7 +663,9 @@
     "category": "Cloud & containers",
     "level": "intermediate",
     "cost": "free",
-    "about": "Audit cloud accounts against security benchmarks."
+    "kind": "download",
+    "about": "Audit cloud accounts against security benchmarks.",
+    "keywords": "aws azure gcp compliance"
   },
   {
     "name": "Trivy",
@@ -541,7 +673,9 @@
     "category": "Cloud & containers",
     "level": "beginner",
     "cost": "free",
-    "about": "Scan containers, code and dependencies."
+    "kind": "download",
+    "about": "Scan containers, code and dependencies.",
+    "keywords": "docker vulnerability scanner kubernetes"
   },
   {
     "name": "Kubernetes Goat",
@@ -549,7 +683,9 @@
     "category": "Cloud & containers",
     "level": "advanced",
     "cost": "free",
-    "about": "A vulnerable cluster for practice."
+    "kind": "download",
+    "about": "A vulnerable cluster for practice.",
+    "keywords": "k8s docker"
   },
   {
     "name": "Professor Messer",
@@ -557,7 +693,9 @@
     "category": "Courses & career",
     "level": "beginner",
     "cost": "free",
-    "about": "Complete free video courses for CompTIA Security+ and Network+."
+    "kind": "read",
+    "about": "Complete free video courses for CompTIA Security+ and Network+.",
+    "keywords": "certificate exam training"
   },
   {
     "name": "Cisco Networking Academy",
@@ -565,7 +703,9 @@
     "category": "Courses & career",
     "level": "beginner",
     "cost": "free",
-    "about": "Free networking and security courses with certificates."
+    "kind": "read",
+    "about": "Free networking and security courses with certificates.",
+    "keywords": "ccna networks training"
   },
   {
     "name": "roadmap.sh: Cyber Security",
@@ -573,7 +713,9 @@
     "category": "Courses & career",
     "level": "beginner",
     "cost": "free",
-    "about": "A visual path of what to learn next."
+    "kind": "read",
+    "about": "A visual path of what to learn next.",
+    "keywords": "career plan"
   },
   {
     "name": "Security Certification Roadmap",
@@ -581,7 +723,9 @@
     "category": "Courses & career",
     "level": "beginner",
     "cost": "free",
-    "about": "Hundreds of certifications by field and level."
+    "kind": "read",
+    "about": "Hundreds of certifications by field and level.",
+    "keywords": "cissp oscp ceh security+ exam"
   },
   {
     "name": "OpenSecurityTraining2",
@@ -589,7 +733,9 @@
     "category": "Courses & career",
     "level": "advanced",
     "cost": "free",
-    "about": "Deep courses on architecture, reversing and firmware."
+    "kind": "read",
+    "about": "Deep courses on architecture, reversing and firmware.",
+    "keywords": "assembly training"
   },
   {
     "name": "HackerOne Hacker101",
@@ -597,7 +743,9 @@
     "category": "Courses & career",
     "level": "beginner",
     "cost": "free",
-    "about": "Free web security course and CTF from HackerOne."
+    "kind": "read",
+    "about": "Free web security course and CTF from HackerOne.",
+    "keywords": "training xss"
   },
   {
     "name": "HackerOne",
@@ -605,6 +753,7 @@
     "category": "Bug bounty",
     "level": "intermediate",
     "cost": "free",
+    "kind": "online",
     "about": "Bug bounty and disclosure programs."
   },
   {
@@ -613,6 +762,7 @@
     "category": "Bug bounty",
     "level": "intermediate",
     "cost": "free",
+    "kind": "online",
     "about": "Bug bounty programs, with a free university."
   },
   {
@@ -621,6 +771,7 @@
     "category": "Bug bounty",
     "level": "intermediate",
     "cost": "free",
+    "kind": "online",
     "about": "European bug bounty platform with monthly challenges."
   },
   {
@@ -629,7 +780,9 @@
     "category": "Bug bounty",
     "level": "intermediate",
     "cost": "free",
-    "about": "Read real disclosed reports to see what gets accepted."
+    "kind": "read",
+    "about": "Read real disclosed reports to see what gets accepted.",
+    "keywords": "writeups disclosed"
   },
   {
     "name": "Krebs on Security",
@@ -637,6 +790,7 @@
     "category": "News & community",
     "level": "beginner",
     "cost": "free",
+    "kind": "read",
     "about": "Investigative reporting on cybercrime."
   },
   {
@@ -645,6 +799,7 @@
     "category": "News & community",
     "level": "beginner",
     "cost": "free",
+    "kind": "read",
     "about": "Daily security news."
   },
   {
@@ -653,6 +808,7 @@
     "category": "News & community",
     "level": "intermediate",
     "cost": "free",
+    "kind": "read",
     "about": "Weekly podcast on the news that matters."
   },
   {
@@ -661,7 +817,9 @@
     "category": "News & community",
     "level": "beginner",
     "cost": "free",
-    "about": "True stories from the dark side of the internet."
+    "kind": "read",
+    "about": "True stories from the dark side of the internet.",
+    "keywords": "podcast"
   },
   {
     "name": "r/netsec",
@@ -669,6 +827,7 @@
     "category": "News & community",
     "level": "advanced",
     "cost": "free",
+    "kind": "read",
     "about": "Technical security research, moderated."
   }
 ]

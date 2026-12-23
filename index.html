@@ -4,149 +4,531 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cybersecurity Tools Library</title>
-<meta name="description" content="84 hand-picked cybersecurity tools, labs and courses. Search them, filter by level, or follow a learning path.">
+<meta name="description" content="84 hand-picked cybersecurity tools, labs and courses. Say what you need to do, search the shelf, or follow a learning path.">
 <meta property="og:title" content="Cybersecurity Tools Library">
-<meta property="og:description" content="84 hand-picked tools, labs and courses. Search, filter, or follow a path.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2304080c'/%3E%3Cpath d='M8 10l6 6-6 6M17 22h8' fill='none' stroke='%2300ff9c' stroke-width='3'/%3E%3C/svg%3E">
+<meta property="og:description" content="84 hand-picked tools, labs and courses. Say what you need to do, search the shelf, or follow a path.">
+<meta property="og:image" content="https://0xjbr.github.io/Cybersecurity-Tools-Library/docs/screenshot.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07130f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307130f'/%3E%3Cpath d='M7 7h5v18H7z' fill='%231c7050'/%3E%3Cpath d='M13 10h5v15h-5z' fill='%2346ffa4'/%3E%3Cpath d='M19.500 11l4.600-1.500 5 14.400-4.600 1.600z' fill='%238c2f3b'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/big-shoulders-bold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--bg:#04080c;--panel:#0a141a;--line:#1c3a38;--text:#e2f5ec;--dim:#8fb0a8;--green:#00ff9c;--cyan:#4fe3ff;--pink:#ff6bdf;color-scheme:dark}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--text);font:16px/1.55 system-ui,"Segoe UI",sans-serif}
-.wrap{max-width:1120px;margin:auto;padding:0 20px}
-h1,h2,.mono,button,select,input{font-family:ui-monospace,"Cascadia Code",Consolas,Menlo,monospace}
-header{padding:52px 0 26px}
-h1{font-size:clamp(28px,5.4vw,50px);line-height:1.1;letter-spacing:-1px}
-h1 span{color:var(--green)}
-header p{color:var(--dim);margin-top:14px;max-width:60ch;font-size:18px}
-a{color:var(--cyan)}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-.paths{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 26px}
-button,select,input{font-size:15px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px}
-button{cursor:pointer}button:hover{border-color:var(--green)}
-button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#00160d;font-weight:700}
-.bar{position:sticky;top:0;background:var(--bg);padding:12px 0;display:flex;flex-wrap:wrap;gap:10px;z-index:2;border-bottom:1px solid var(--line)}
-#q{flex:1 1 260px;min-width:0;border-color:#2f6b5c}
-select{max-width:100%}
-.status{display:flex;flex-wrap:wrap;gap:12px;align-items:center;min-height:62px;color:var(--dim)}
-.status button{padding:5px 12px;font-size:14px}
-h2{font-size:18px;color:var(--green);margin:26px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:12px;list-style:none;padding:0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;position:relative}
-.card:hover{border-color:var(--green)}
-.card a{color:var(--text);font-weight:650;font-size:17px;text-decoration:none;padding-right:34px}
-.card a::after{content:"";position:absolute;inset:0}
-.card a:hover{color:var(--green)}
-.card p{color:var(--dim);font-size:15px;flex:1}
-.why{color:var(--text)!important}
-.tags{display:flex;gap:14px;font-size:13px}
-.free{color:var(--green)}.freemium{color:var(--cyan)}.paid{color:var(--pink)}.level{color:var(--dim)}
-.save{position:absolute;top:8px;right:8px;z-index:1;border:0;background:none;padding:6px 8px;font-size:18px;line-height:1;color:var(--dim)}
-.save[aria-pressed=true]{background:none;color:var(--green)}
-.empty{padding:50px 0;color:var(--dim)}
-footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 0 44px;color:var(--dim);font-size:14px}
+@font-face{font-family:Shoulders;src:url(fonts/big-shoulders-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Instrument;src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Instrument;src:url(fonts/instrument-sans-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--bg:#07130f;--wall:#0f3529;--panel:#0e211b;--raise:#16332a;--line:#23473b;--text:#eef6ef;--dim:#a3bfb2;--mint:#46ffa4;--paper:#f6efdc;
+--side:max(20px,calc((100vw - 1320px)/2));color-scheme:dark}
+*{box-sizing:border-box;margin:0;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:92px}
+body{background:var(--bg);color:var(--text);font:16px/1.5 Instrument,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.cover,.spine,.label{font-family:Shoulders,"Arial Narrow",Impact,sans-serif;font-weight:700}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;text-align:start}
+a{color:var(--mint);text-underline-offset:3px}
+ul,ol{list-style:none;padding:0}
+svg{display:block}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.pad{padding-inline:var(--side)}
+
+/* Top */
+.top{display:flex;align-items:end;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;padding-top:34px}
+h1{font-size:clamp(42px,6.2vw,84px);line-height:.92;letter-spacing:-.5px}
+.top p{color:var(--dim);margin-top:12px;font-size:17px}
+.links{display:flex;gap:8px;align-self:start}
+.links a,.links button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:8px;background:var(--panel);color:var(--text);text-decoration:none}
+.links a:hover,.links button:hover{background:var(--raise)}
+.links [aria-pressed=true]{background:var(--mint);color:#04150d}
+.find{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:18px 14px}
+.box{position:relative}
+.box svg{position:absolute;left:20px;top:50%;translate:0 -50%;color:#0b3a28;pointer-events:none}
+#q{width:100%;height:60px;border:0;border-radius:10px;background:var(--paper);color:#0a1f17;padding:0 92px 0 56px;font-size:19px}
+#q::placeholder{color:#52695d}
+#q::-webkit-search-cancel-button{display:none}
+#q:focus{outline:3px solid var(--mint);outline-offset:0}
+.key{position:absolute;right:18px;top:50%;translate:0 -50%;color:#38554a;font-size:14px;pointer-events:none}
+.key kbd{font:inherit;font-weight:700;border:1px solid #9fae9f;border-radius:5px;padding:2px 8px;margin-inline-end:4px}
+#wipe{position:absolute;right:6px;top:6px;width:48px;height:48px;display:grid;place-items:center;border-radius:7px;color:#0a1f17;font-size:22px}
+#wipe:hover{background:#e4dcc4}
+
+/* Shelf */
+.shelf{position:relative;background:radial-gradient(90% 130% at 50% 0,#1a5642,var(--wall) 45%,#092019 100%)}
+.scroll{overflow-x:auto;scrollbar-width:none;padding-top:30px}
+.scroll::-webkit-scrollbar{display:none}
+.row{display:flex;min-width:1340px;padding-inline:max(20px,calc((100vw - 1640px)/2));gap:9px}
+.group{flex:var(--n) 1 0;min-width:86px;display:flex;flex-direction:column}
+.books{height:266px;display:flex;align-items:end;gap:1px}
+.spine{position:relative;flex:1 1 0;height:var(--h);background:linear-gradient(90deg,#0006,#fff2 22%,#fff0 45%,#0004) var(--c);border-radius:2px 2px 0 0;color:var(--paper);cursor:pointer;display:flex;align-items:center;justify-content:center;
+transition:translate .18s,opacity .25s;animation:rise .5s calc(var(--i)*7ms) backwards cubic-bezier(.2,.8,.3,1)}
+.spine::before,.spine::after{content:"";position:absolute;inset-inline:0;height:2px;background:#f0d9a077}
+.spine::before{top:9px}.spine::after{bottom:9px}
+.spine span{writing-mode:vertical-rl;font-size:13.500px;letter-spacing:.4px;line-height:1;white-space:nowrap;overflow:hidden;max-height:calc(var(--h) - 30px);text-overflow:ellipsis}
+.spine:hover{translate:0 -20px}
+.spine:hover+.spine,.spine:has(+.spine:hover){translate:0 -9px}
+.sorting .spine{opacity:.2}
+.sorting .spine.hit{opacity:1;translate:0 -14px;box-shadow:0 0 0 1px var(--mint),0 0 22px #46ffa455}
+.sorting .spine.hit:hover{translate:0 -24px}
+.label{display:block;width:100%;height:46px;text-align:center;font-size:18px;letter-spacing:.3px;color:#d3e6da;white-space:nowrap;position:relative}
+.label:hover,.label[aria-pressed=true]{color:var(--mint)}
+.label[aria-pressed=true]::after{content:"";position:absolute;inset:auto 18% 5px;height:3px;background:var(--mint)}
+.label:focus-visible{outline-offset:-3px}
+.plank{position:absolute;inset:auto 0 0;height:46px;background:linear-gradient(#2a4a3f,#12281f 5px,#0c1c16);box-shadow:0 -5px 14px #0007}
+.row{position:relative;z-index:1}
+#tip{position:fixed;z-index:9;pointer-events:none;max-width:290px;background:var(--paper);color:#0a1f17;padding:10px 14px;border-radius:7px;font-size:15px;line-height:1.35}
+#tip b{display:block;font-size:16px}
+.cap{color:var(--dim);font-size:14px;padding-top:10px}
+@keyframes rise{from{transform:translateY(60px);opacity:0}}
+
+/* Start here */
+h2{font-size:34px;line-height:1.05}
+.start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;padding-top:44px}
+.start>div{display:flex;flex-direction:column}
+.start>div>p{color:var(--dim);margin:4px 0 18px}
+.task{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 14px;padding:13px 0;border-top:1px solid var(--line)}
+li:last-child>.task{border-bottom:1px solid var(--line)}
+.task b{font-size:18px}
+.task small{color:var(--dim);font-size:14.500px;grid-column:1}
+.task svg{grid-area:1/2/3;color:var(--mint);transition:translate .18s}
+.task:hover b{color:var(--mint)}.task:hover svg{translate:5px 0}
+.pathgrid{flex:1;grid-auto-rows:1fr;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.path{width:100%;height:100%;display:flex;flex-direction:column;padding:20px;background:var(--panel);border-radius:10px;transition:background .18s}
+.path:hover{background:var(--raise)}
+.path .stack{display:flex;gap:4px;margin-bottom:18px}
+.path .stack .cover{flex:0 1 38px;padding-left:4px;transition:translate .2s}
+.path:hover .stack .cover:nth-child(odd){translate:0 -4px}
+.path h3{font-size:25px;line-height:1.1}
+.path p{font-size:16px;margin:4px 0 8px}
+.path .names{color:var(--dim);font-size:14.500px;margin:0 0 18px;flex:1}
+.meter{height:6px;border-radius:9px;background:#264d40;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--mint);border-radius:9px;transition:width .3s}
+.path small{color:var(--dim);font-size:14px;margin-top:8px}
+
+/* Covers and cards */
+.cover{flex:none;width:38px;height:50px;border-radius:2px 5px 5px 2px;background:linear-gradient(90deg,#0007 0 5px,#fff3 5px 6px,#fff0 7px) var(--c);color:var(--paper);display:grid;place-items:center;padding-left:5px;font-size:25px;line-height:1;box-shadow:2px 3px 7px #0006}
+.browse{display:grid;grid-template-columns:216px minmax(0,1fr);gap:44px;padding-top:52px;align-items:start}
+.busy .browse{padding-top:32px}
+.browse.wide{grid-template-columns:minmax(0,1fr)}
+.browse.wide #view{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:22px 56px;align-items:start}
+.about{position:sticky;top:104px}
+#filters{position:sticky;top:104px;max-height:calc(100vh - 116px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-bottom:20px}
+#filters summary{display:none}
+fieldset{border:0;padding:0}
+fieldset+fieldset{margin-top:20px}
+legend{font-weight:700;padding:0;margin-bottom:4px}
+.opt{width:100%;display:flex;justify-content:space-between;gap:10px;padding:6px 10px;margin-inline:-10px;width:calc(100% + 10px);border-radius:6px;color:var(--dim);font-size:15px}
+.opt span:last-child{font-variant-numeric:tabular-nums}
+.opt:hover:not(:disabled){background:var(--panel);color:var(--text)}
+.opt[aria-pressed=true]{background:var(--mint);color:#04150d;font-weight:700}
+.opt:disabled{opacity:.4;cursor:default}
+#filters .opt:focus-visible{outline-offset:-2px}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;min-height:40px;margin-bottom:14px}
+.status strong{font:700 34px/1.05 Shoulders,"Arial Narrow",sans-serif;margin-inline-end:8px}
+.chip{min-height:36px;padding:0 13px;border-radius:7px;background:var(--raise);font-size:15px}
+.chip:hover{background:#21493c}
+.chip.all{background:none;color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+section.topic+section.topic{margin-top:36px}
+section.topic h3{font-size:25px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.card{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto;gap:0 15px;padding:17px 16px;background:var(--panel);border-radius:9px;transition:background .18s}
+.card:hover{background:var(--raise)}
+.card .cover{grid-row:1/4;transition:rotate .2s,translate .2s}
+.card:hover .cover{rotate:-5deg;translate:0 -3px}
+.card a{color:var(--text);font-weight:700;font-size:17.500px;line-height:1.3;text-decoration:none;padding-inline-end:32px;overflow-wrap:anywhere}
+.card a::after{content:"";position:absolute;inset:0;border-radius:9px}
+.card a:focus-visible{outline:0}.card a:focus-visible::after{outline:2px solid var(--mint);outline-offset:2px}
+.card p{color:var(--dim);font-size:15.500px;line-height:1.42;margin:3px 0 10px}
+.facts{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;color:#cfe3d7;align-self:end}
+.level{display:flex;align-items:center;gap:7px}
+.bars{display:flex;align-items:end;gap:2px}
+.bars i{width:4px;background:#37604f;border-radius:1px}
+.bars i:nth-child(1){height:6px}.bars i:nth-child(2){height:9px}.bars i:nth-child(3){height:12px}
+.bars i.on{background:var(--mint)}
+.save{position:absolute;z-index:1;top:6px;right:6px;width:44px;height:44px;display:grid;place-items:center;color:#7fa091;border-radius:7px}
+.save svg{fill:none;stroke:currentColor;stroke-width:1.800}
+.save:hover{color:var(--mint)}
+.save[aria-pressed=true]{color:var(--mint)}.save[aria-pressed=true] svg{fill:currentColor}
+mark{background:#46ffa433;color:inherit;border-radius:2px;box-shadow:0 1px 0 var(--mint)}
+.found{animation:found 1.6s}
+@keyframes found{0%,60%{box-shadow:0 0 0 3px var(--mint)}}
+.empty{background:var(--panel);border-radius:10px;padding:30px;max-width:620px}
+.empty p{color:var(--dim);margin:6px 0 16px}
+
+/* One guide */
+.back{color:var(--mint);min-height:44px;padding:0}
+.back:hover{text-decoration:underline}
+#view h2{font-size:clamp(38px,5vw,60px);outline:0}
+.lead{color:var(--dim);font-size:18px;margin-top:6px}
+.track{display:flex;align-items:center;gap:16px;margin-top:20px}
+.track .meter{flex:1;height:8px}
+.steps{padding-top:6px}
+.step{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;position:relative;padding-bottom:12px}
+.step:not(:last-child)::before{content:"";position:absolute;left:23px;top:48px;bottom:0;width:2px;background:var(--line)}
+.dot{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--raise);font:700 22px/1 Shoulders,"Arial Narrow",sans-serif}
+button.dot:hover{background:#21493c}
+.dot[aria-pressed=true],.dot.next{background:var(--mint);color:#04150d}
+.dot.next{background:none;box-shadow:inset 0 0 0 3px var(--mint);color:var(--mint)}
+.step .why{color:var(--text);font-size:16.500px;margin-bottom:2px}
+.step .card p+p{margin-top:0}
+.done .card{opacity:.62}
+
+footer{margin-top:72px;padding-block:38px 46px;background:#0b1d17;color:var(--dim);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;font-size:15px}
+footer b{color:var(--text)}
 footer p+p{margin-top:8px}
-@media(max-width:560px){header{padding:32px 0 18px}.bar{position:static}select{flex:1}}
+@media(max-width:1000px){.start{grid-template-columns:minmax(0,1fr);gap:40px}
+.browse{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:40px}
+.browse.wide #view{grid-template-columns:minmax(0,1fr)}.about{position:static}
+#filters{position:static;max-height:none;padding:0}
+#filters summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 16px;background:var(--raise);border-radius:8px;font-weight:700;cursor:pointer;list-style:none}
+#filters summary::-webkit-details-marker{display:none}
+#filters summary::after{content:"";width:9px;height:9px;border:solid var(--mint);border-width:0 2px 2px 0;rotate:45deg;translate:0 -3px}
+#filters[open] summary::after{rotate:225deg;translate:0 2px}
+fieldset{margin-top:18px}
+fieldset div{display:flex;flex-wrap:wrap;gap:8px}
+.opt{width:auto;margin:0;min-height:44px;align-items:center;background:var(--panel);padding:0 13px}}
+@media(max-width:640px){h1{line-height:1}.top{padding-top:20px}.top .links{order:-1;width:100%}.top p{font-size:16px}
+.links a,.links button{padding:0 13px}
+.key{display:none}#q{height:54px;font-size:17px;padding-right:56px}#wipe{top:3px}
+.find{padding-block:14px 12px}
+.row{min-width:1760px}.books{height:216px}.spine{height:calc(var(--h)*.8)}.spine span{max-height:calc(var(--h)*.8 - 26px);font-size:14px}
+.scroll{padding-top:26px}
+.busy .books{height:140px}.busy .spine{height:calc(var(--h)*.52)}.busy .spine span{max-height:calc(var(--h)*.52 - 24px)}
+.pathgrid{grid-template-columns:minmax(0,1fr)}
+.busy .top{display:none}
+.step{gap:12px;grid-template-columns:44px minmax(0,1fr)}.dot{width:44px;height:44px}.step:not(:last-child)::before{left:21px}
+footer{grid-template-columns:minmax(0,1fr)}}
+@media(hover:none){#tip{display:none}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-<h1><span>&gt;</span> Cybersecurity<br>Tools Library</h1>
-<p>84 hand-picked tools, labs and courses. Search for what you need, or pick a path and follow it in order.</p>
+<header class="top pad">
+<div>
+<h1>Cybersecurity Tools Library</h1>
+<p>84 hand-picked tools, labs and courses. Links are checked every week.</p>
+</div>
+<nav class="links" aria-label="Site"><button id="saved" aria-pressed="false">Saved<span id="savedCount" hidden></span></button><a href="https://github.com/0xjbr/Cybersecurity-Tools-Library">GitHub</a></nav>
 </header>
-<div class="paths" id="paths" role="group" aria-label="Learning paths"></div>
-<div class="bar">
-<input id="q" type="search" placeholder="Search: dns, malware, sql…" aria-label="Search resources" autocomplete="off">
-<select id="category" aria-label="Category"><option value="">All categories</option></select>
-<select id="level" aria-label="Level"><option value="">Any level</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select>
-<select id="cost" aria-label="Cost"><option value="">Any cost</option><option value="free">Free</option><option value="freemium">Free tier</option></select>
-<button id="saved" aria-pressed="false">★ Saved</button>
+<div class="find pad" role="search"><div class="box">
+<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><circle cx="9.500" cy="9.500" r="6.500"/><path d="M14.500 14.500 20 20"/></svg>
+<input id="q" type="search" placeholder="Search: phishing, dns, malware…" aria-label="Search the library" autocomplete="off" spellcheck="false" enterkeyhint="search">
+<span class="key" id="key" aria-hidden="true"><kbd>/</kbd> to search</span>
+<button id="wipe" aria-label="Clear search" hidden>×</button>
+</div></div>
+<div class="shelf" id="shelf"><div class="scroll" id="scroll"><div class="row" id="row"></div></div><div class="plank"></div></div>
+<p class="cap pad" id="cap">Every book is a resource. Taller books are harder. Pick a book to find it, or a label to see its topic.</p>
+<div id="tip" aria-hidden="true" hidden></div>
+<main>
+<section class="start pad" id="start" aria-label="Start here">
+<div><h2>What do you need to do?</h2><p>Pick a job and get the right tools in order.</p><ul id="tasks"></ul></div>
+<div><h2>Learn step by step</h2><p>Tick off steps as you go. Your progress stays in this browser.</p><ul class="pathgrid" id="paths"></ul></div>
+</section>
+<section class="browse pad" id="browse" aria-label="Browse">
+<details id="filters"><summary><span id="filterTitle">Filters</span></summary><div id="groups"></div></details>
+<div id="view"></div>
+</section>
+</main>
+<noscript><p class="pad">The shelf needs JavaScript. <a href="https://github.com/0xjbr/Cybersecurity-Tools-Library#the-list">Read the plain list</a> instead.</p></noscript>
+<footer class="pad">
+<div>
+<p><b>Use security tools only on systems you own or have written permission to test.</b></p>
+<p>Missing something, or found a dead link? <a href="https://github.com/0xjbr/Cybersecurity-Tools-Library/issues/new/choose">Tell me about it</a>.</p>
+<p>No account, no tracking. What you save stays in this browser.</p>
 </div>
-<div class="status"><span id="count" role="status"></span><button id="clear" hidden>Clear filters</button></div>
-<main id="list"></main>
-<footer>
-<p>Use security tools only on systems you own or have written permission to test.</p>
-<p>Missing something, or found a dead link? <a href="https://github.com/0xjbr/Cybersecurity-Tools-Library/issues/new/choose">Suggest a resource</a>. Links are checked every week.</p>
+<div>
+<p>More free tools: <a href="https://0xjbr.github.io/phishing-link-checker/">Phishing Link Checker</a>, <a href="https://0xjbr.github.io/ghost-check/">Ghost Check</a>, <a href="https://0xjbr.github.io/ghost-phone/">Ghost Phone</a>, <a href="https://0xjbr.github.io/ghost-pc/">Ghost PC</a></p>
 <p>Programmed by Saud Aljabri · © 2026</p>
-</footer>
 </div>
+</footer>
 <script>
-const ITEMS = [{"name":"TryHackMe","url":"https://tryhackme.com","category":"Hands-on practice","level":"beginner","cost":"freemium","about":"Guided rooms that run in the browser. The easiest place to start."},{"name":"Hack The Box","url":"https://www.hackthebox.com","category":"Hands-on practice","level":"intermediate","cost":"freemium","about":"Realistic machines and challenges to break into."},{"name":"PortSwigger Web Security Academy","url":"https://portswigger.net/web-security","category":"Hands-on practice","level":"beginner","cost":"free","about":"Web hacking lessons with a live lab for every bug class."},{"name":"OverTheWire","url":"https://overthewire.org/wargames/","category":"Hands-on practice","level":"beginner","cost":"free","about":"Learn Linux and security basics over SSH. Start with Bandit."},{"name":"pwn.college","url":"https://pwn.college","category":"Hands-on practice","level":"intermediate","cost":"free","about":"University course on binary exploitation with in-browser challenges."},{"name":"CryptoHack","url":"https://cryptohack.org","category":"Hands-on practice","level":"intermediate","cost":"free","about":"Learn cryptography by breaking it."},{"name":"Root-Me","url":"https://www.root-me.org/?lang=en","category":"Hands-on practice","level":"intermediate","cost":"freemium","about":"Hundreds of challenges across every security topic."},{"name":"CyberDefenders","url":"https://cyberdefenders.org","category":"Hands-on practice","level":"intermediate","cost":"freemium","about":"Blue-team labs built on real evidence files."},{"name":"LetsDefend","url":"https://letsdefend.io","category":"Hands-on practice","level":"beginner","cost":"freemium","about":"Practice working alerts as a SOC analyst."},{"name":"OWASP Juice Shop","url":"https://owasp.org/projects/juice-shop","category":"Hands-on practice","level":"beginner","cost":"free","about":"A deliberately broken shop you can run and attack safely."},{"name":"CTFtime","url":"https://ctftime.org","category":"Hands-on practice","level":"intermediate","cost":"free","about":"Calendar of CTF competitions, with write-ups."},{"name":"OSINT Framework","url":"https://osintframework.com","category":"OSINT & recon","level":"beginner","cost":"free","about":"A clickable map of OSINT sources by topic."},{"name":"Shodan","url":"https://www.shodan.io","category":"OSINT & recon","level":"intermediate","cost":"freemium","about":"Search engine for internet-connected devices."},{"name":"Censys","url":"https://search.censys.io","category":"OSINT & recon","level":"intermediate","cost":"freemium","about":"Search hosts and certificates across the internet."},{"name":"crt.sh","url":"https://crt.sh","category":"OSINT & recon","level":"beginner","cost":"free","about":"Find a domain's certificates, and often its subdomains."},{"name":"Have I Been Pwned","url":"https://haveibeenpwned.com","category":"OSINT & recon","level":"beginner","cost":"free","about":"Check whether your email appears in known breaches."},{"name":"Wayback Machine","url":"https://web.archive.org","category":"OSINT & recon","level":"beginner","cost":"free","about":"See how a page looked in the past."},{"name":"DNSDumpster","url":"https://dnsdumpster.com","category":"OSINT & recon","level":"beginner","cost":"free","about":"Map a domain's DNS records and hosts."},{"name":"urlscan.io","url":"https://urlscan.io","category":"OSINT & recon","level":"beginner","cost":"freemium","about":"Open a suspicious link safely and see what it loads."},{"name":"Bellingcat Toolkit","url":"https://bellingcat.gitbook.io/toolkit","category":"OSINT & recon","level":"intermediate","cost":"free","about":"Investigation tools picked by working researchers."},{"name":"Amass","url":"https://github.com/owasp-amass/amass","category":"OSINT & recon","level":"intermediate","cost":"free","about":"Discover an organization's external attack surface."},{"name":"Sherlock","url":"https://github.com/sherlock-project/sherlock","category":"OSINT & recon","level":"beginner","cost":"free","about":"Look for a username across many sites."},{"name":"Burp Suite","url":"https://portswigger.net/burp/communitydownload","category":"Web security","level":"beginner","cost":"freemium","about":"Intercept and change web traffic. The standard web testing tool."},{"name":"ZAP","url":"https://www.zaproxy.org","category":"Web security","level":"beginner","cost":"free","about":"Open-source web proxy and scanner."},{"name":"OWASP Top 10","url":"https://owasp.org/projects/top-ten","category":"Web security","level":"beginner","cost":"free","about":"The most critical web application risks, explained."},{"name":"OWASP Cheat Sheets","url":"https://cheatsheetseries.owasp.org","category":"Web security","level":"intermediate","cost":"free","about":"Short, practical guides to building things securely."},{"name":"OWASP Testing Guide","url":"https://owasp.org/projects/web-security-testing-guide","category":"Web security","level":"intermediate","cost":"free","about":"A full checklist for testing web applications."},{"name":"ffuf","url":"https://github.com/ffuf/ffuf","category":"Web security","level":"intermediate","cost":"free","about":"Fast fuzzer for hidden paths and parameters."},{"name":"sqlmap","url":"https://sqlmap.org","category":"Web security","level":"intermediate","cost":"free","about":"Detect and test SQL injection."},{"name":"Nuclei","url":"https://github.com/projectdiscovery/nuclei","category":"Web security","level":"intermediate","cost":"free","about":"Scan for known issues using community templates."},{"name":"PayloadsAllTheThings","url":"https://github.com/swisskyrepo/PayloadsAllTheThings","category":"Web security","level":"intermediate","cost":"free","about":"Payloads and bypasses for each bug class."},{"name":"SecLists","url":"https://github.com/danielmiessler/SecLists","category":"Web security","level":"beginner","cost":"free","about":"Wordlists for usernames, paths, payloads and more."},{"name":"CSP Evaluator","url":"https://csp-evaluator.withgoogle.com","category":"Web security","level":"intermediate","cost":"free","about":"Check a Content Security Policy for weak spots."},{"name":"Nmap","url":"https://nmap.org","category":"Network","level":"beginner","cost":"free","about":"Find hosts, open ports and services."},{"name":"Wireshark","url":"https://www.wireshark.org","category":"Network","level":"beginner","cost":"free","about":"Capture and read network traffic."},{"name":"tcpdump","url":"https://www.tcpdump.org","category":"Network","level":"intermediate","cost":"free","about":"Packet capture from the command line."},{"name":"Zeek","url":"https://zeek.org","category":"Network","level":"advanced","cost":"free","about":"Turn network traffic into detailed security logs."},{"name":"Suricata","url":"https://suricata.io","category":"Network","level":"advanced","cost":"free","about":"Network intrusion detection and prevention."},{"name":"Practice packet captures","url":"https://www.malware-traffic-analysis.net","category":"Network","level":"intermediate","cost":"free","about":"Real malware traffic with exercises. Files are live malware, so use a lab."},{"name":"Ghidra","url":"https://github.com/NationalSecurityAgency/ghidra","category":"Reverse engineering & malware","level":"intermediate","cost":"free","about":"Disassembler and decompiler from the NSA."},{"name":"x64dbg","url":"https://x64dbg.com","category":"Reverse engineering & malware","level":"intermediate","cost":"free","about":"Windows debugger for 32 and 64-bit programs."},{"name":"radare2","url":"https://www.radare.org","category":"Reverse engineering & malware","level":"advanced","cost":"free","about":"Command-line reverse engineering framework."},{"name":"ANY.RUN","url":"https://any.run","category":"Reverse engineering & malware","level":"beginner","cost":"freemium","about":"Interactive online malware sandbox."},{"name":"VirusTotal","url":"https://www.virustotal.com","category":"Reverse engineering & malware","level":"beginner","cost":"freemium","about":"Scan a file or link with many engines. Uploads are shared, so nothing private."},{"name":"Compiler Explorer","url":"https://godbolt.org","category":"Reverse engineering & malware","level":"intermediate","cost":"free","about":"See the assembly your code turns into."},{"name":"YARA","url":"https://virustotal.github.io/yara/","category":"Reverse engineering & malware","level":"intermediate","cost":"free","about":"Write rules that identify malware families."},{"name":"Autopsy","url":"https://www.autopsy.com","category":"Forensics & incident response","level":"beginner","cost":"free","about":"Graphical disk forensics."},{"name":"Volatility 3","url":"https://github.com/volatilityfoundation/volatility3","category":"Forensics & incident response","level":"advanced","cost":"free","about":"Extract evidence from memory images."},{"name":"CyberChef","url":"https://gchq.github.io/CyberChef/","category":"Forensics & incident response","level":"beginner","cost":"free","about":"Decode, decrypt and convert data in the browser."},{"name":"Eric Zimmerman's Tools","url":"https://ericzimmerman.github.io","category":"Forensics & incident response","level":"intermediate","cost":"free","about":"Windows forensics tools used across the industry."},{"name":"Velociraptor","url":"https://docs.velociraptor.app","category":"Forensics & incident response","level":"advanced","cost":"free","about":"Hunt and collect evidence across many machines."},{"name":"The DFIR Report","url":"https://thedfirreport.com","category":"Forensics & incident response","level":"intermediate","cost":"freemium","about":"Real intrusions, step by step."},{"name":"MITRE ATT&CK","url":"https://attack.mitre.org","category":"Detection & threat intel","level":"intermediate","cost":"free","about":"The shared map of attacker techniques."},{"name":"CISA KEV Catalog","url":"https://www.cisa.gov/known-exploited-vulnerabilities-catalog","category":"Detection & threat intel","level":"beginner","cost":"free","about":"Vulnerabilities known to be exploited. Patch these first."},{"name":"NVD","url":"https://nvd.nist.gov","category":"Detection & threat intel","level":"beginner","cost":"free","about":"Details and scores for published CVEs."},{"name":"Sigma","url":"https://github.com/SigmaHQ/sigma","category":"Detection & threat intel","level":"intermediate","cost":"free","about":"Detection rules that work across SIEM products."},{"name":"Wazuh","url":"https://wazuh.com","category":"Detection & threat intel","level":"intermediate","cost":"free","about":"Open-source SIEM and endpoint monitoring. Good for a home lab."},{"name":"MISP","url":"https://www.misp-project.org","category":"Detection & threat intel","level":"advanced","cost":"free","about":"Share and store threat intelligence."},{"name":"abuse.ch","url":"https://abuse.ch","category":"Detection & threat intel","level":"intermediate","cost":"free","about":"Community feeds of malware, botnets and bad URLs."},{"name":"Exploit Database","url":"https://www.exploit-db.com","category":"Detection & threat intel","level":"intermediate","cost":"free","about":"Archive of public exploits, useful for verifying exposure."},{"name":"Hashcat","url":"https://hashcat.net/hashcat/","category":"Passwords & crypto","level":"intermediate","cost":"free","about":"Fast password recovery on the GPU."},{"name":"John the Ripper","url":"https://www.openwall.com/john/","category":"Passwords & crypto","level":"intermediate","cost":"free","about":"Password auditing for many hash types."},{"name":"Bitwarden","url":"https://bitwarden.com","category":"Passwords & crypto","level":"beginner","cost":"freemium","about":"Open-source password manager. Use one before anything else here."},{"name":"SSL Labs Server Test","url":"https://www.ssllabs.com/ssltest/","category":"Passwords & crypto","level":"beginner","cost":"free","about":"Grade a site's TLS setup."},{"name":"flAWS","url":"http://flaws.cloud","category":"Cloud & containers","level":"beginner","cost":"free","about":"Learn common AWS mistakes by exploiting them."},{"name":"CloudGoat","url":"https://github.com/RhinoSecurityLabs/cloudgoat","category":"Cloud & containers","level":"advanced","cost":"free","about":"Vulnerable AWS setups to deploy in your own account."},{"name":"Prowler","url":"https://github.com/prowler-cloud/prowler","category":"Cloud & containers","level":"intermediate","cost":"free","about":"Audit cloud accounts against security benchmarks."},{"name":"Trivy","url":"https://github.com/aquasecurity/trivy","category":"Cloud & containers","level":"beginner","cost":"free","about":"Scan containers, code and dependencies."},{"name":"Kubernetes Goat","url":"https://github.com/madhuakula/kubernetes-goat","category":"Cloud & containers","level":"advanced","cost":"free","about":"A vulnerable cluster for practice."},{"name":"Professor Messer","url":"https://www.professormesser.com","category":"Courses & career","level":"beginner","cost":"free","about":"Complete free video courses for CompTIA Security+ and Network+."},{"name":"Cisco Networking Academy","url":"https://www.netacad.com","category":"Courses & career","level":"beginner","cost":"free","about":"Free networking and security courses with certificates."},{"name":"roadmap.sh: Cyber Security","url":"https://roadmap.sh/cyber-security","category":"Courses & career","level":"beginner","cost":"free","about":"A visual path of what to learn next."},{"name":"Security Certification Roadmap","url":"https://pauljerimy.com/security-certification-roadmap/","category":"Courses & career","level":"beginner","cost":"free","about":"Hundreds of certifications by field and level."},{"name":"OpenSecurityTraining2","url":"https://p.ost2.fyi","category":"Courses & career","level":"advanced","cost":"free","about":"Deep courses on architecture, reversing and firmware."},{"name":"HackerOne Hacker101","url":"https://www.hacker101.com","category":"Courses & career","level":"beginner","cost":"free","about":"Free web security course and CTF from HackerOne."},{"name":"HackerOne","url":"https://www.hackerone.com","category":"Bug bounty","level":"intermediate","cost":"free","about":"Bug bounty and disclosure programs."},{"name":"Bugcrowd","url":"https://www.bugcrowd.com","category":"Bug bounty","level":"intermediate","cost":"free","about":"Bug bounty programs, with a free university."},{"name":"Intigriti","url":"https://www.intigriti.com","category":"Bug bounty","level":"intermediate","cost":"free","about":"European bug bounty platform with monthly challenges."},{"name":"HackerOne Hacktivity","url":"https://hackerone.com/hacktivity/overview","category":"Bug bounty","level":"intermediate","cost":"free","about":"Read real disclosed reports to see what gets accepted."},{"name":"Krebs on Security","url":"https://krebsonsecurity.com","category":"News & community","level":"beginner","cost":"free","about":"Investigative reporting on cybercrime."},{"name":"BleepingComputer","url":"https://www.bleepingcomputer.com","category":"News & community","level":"beginner","cost":"free","about":"Daily security news."},{"name":"Risky Business","url":"https://risky.biz","category":"News & community","level":"intermediate","cost":"free","about":"Weekly podcast on the news that matters."},{"name":"Darknet Diaries","url":"https://darknetdiaries.com","category":"News & community","level":"beginner","cost":"free","about":"True stories from the dark side of the internet."},{"name":"r/netsec","url":"https://www.reddit.com/r/netsec/","category":"News & community","level":"advanced","cost":"free","about":"Technical security research, moderated."}];
+const ITEMS = [{"name":"TryHackMe","url":"https://tryhackme.com","category":"Hands-on practice","level":"beginner","cost":"freemium","kind":"online","about":"Guided rooms that run in the browser. The easiest place to start.","keywords":"ctf rooms training labs"},{"name":"Hack The Box","url":"https://www.hackthebox.com","category":"Hands-on practice","level":"intermediate","cost":"freemium","kind":"online","about":"Realistic machines and challenges to break into.","keywords":"htb ctf pentest machines"},{"name":"PortSwigger Web Security Academy","url":"https://portswigger.net/web-security","category":"Hands-on practice","level":"beginner","cost":"free","kind":"online","about":"Web hacking lessons with a live lab for every bug class.","keywords":"burp xss sqli csrf ssrf"},{"name":"OverTheWire","url":"https://overthewire.org/wargames/","category":"Hands-on practice","level":"beginner","cost":"free","kind":"online","about":"Learn Linux and security basics over SSH. Start with Bandit.","keywords":"bandit linux wargame ctf"},{"name":"pwn.college","url":"https://pwn.college","category":"Hands-on practice","level":"intermediate","cost":"free","kind":"online","about":"University course on binary exploitation with in-browser challenges.","keywords":"pwn reverse engineering ctf"},{"name":"CryptoHack","url":"https://cryptohack.org","category":"Hands-on practice","level":"intermediate","cost":"free","kind":"online","about":"Learn cryptography by breaking it.","keywords":"crypto cipher rsa aes ctf"},{"name":"Root-Me","url":"https://www.root-me.org/?lang=en","category":"Hands-on practice","level":"intermediate","cost":"freemium","kind":"online","about":"Hundreds of challenges across every security topic.","keywords":"ctf"},{"name":"CyberDefenders","url":"https://cyberdefenders.org","category":"Hands-on practice","level":"intermediate","cost":"freemium","kind":"online","about":"Blue-team labs built on real evidence files.","keywords":"soc forensics dfir pcap ctf"},{"name":"LetsDefend","url":"https://letsdefend.io","category":"Hands-on practice","level":"beginner","cost":"freemium","kind":"online","about":"Practice working alerts as a SOC analyst.","keywords":"blue team siem alerts"},{"name":"OWASP Juice Shop","url":"https://owasp.org/projects/juice-shop","category":"Hands-on practice","level":"beginner","cost":"free","kind":"download","about":"A deliberately broken shop you can run and attack safely.","keywords":"vulnerable web app target xss sqli"},{"name":"CTFtime","url":"https://ctftime.org","category":"Hands-on practice","level":"intermediate","cost":"free","kind":"read","about":"Calendar of CTF competitions, with write-ups.","keywords":"capture the flag events teams"},{"name":"OSINT Framework","url":"https://osintframework.com","category":"OSINT & recon","level":"beginner","cost":"free","kind":"online","about":"A clickable map of OSINT sources by topic."},{"name":"Shodan","url":"https://www.shodan.io","category":"OSINT & recon","level":"intermediate","cost":"freemium","kind":"online","about":"Search engine for internet-connected devices.","keywords":"iot camera ip port scanner"},{"name":"Censys","url":"https://search.censys.io","category":"OSINT & recon","level":"intermediate","cost":"freemium","kind":"online","about":"Search hosts and certificates across the internet.","keywords":"ip dns port certificate"},{"name":"crt.sh","url":"https://crt.sh","category":"OSINT & recon","level":"beginner","cost":"free","kind":"online","about":"Find a domain's certificates, and often its subdomains.","keywords":"dns subdomain ssl tls domain"},{"name":"Have I Been Pwned","url":"https://haveibeenpwned.com","category":"OSINT & recon","level":"beginner","cost":"free","kind":"online","about":"Check whether your email appears in known breaches.","keywords":"password leak breach data"},{"name":"Wayback Machine","url":"https://web.archive.org","category":"OSINT & recon","level":"beginner","cost":"free","kind":"online","about":"See how a page looked in the past.","keywords":"archive history deleted page"},{"name":"DNSDumpster","url":"https://dnsdumpster.com","category":"OSINT & recon","level":"beginner","cost":"free","kind":"online","about":"Map a domain's DNS records and hosts.","keywords":"subdomain domain recon"},{"name":"urlscan.io","url":"https://urlscan.io","category":"OSINT & recon","level":"beginner","cost":"freemium","kind":"online","about":"Open a suspicious link safely and see what it loads.","keywords":"url scanner screenshot"},{"name":"Bellingcat Toolkit","url":"https://bellingcat.gitbook.io/toolkit","category":"OSINT & recon","level":"intermediate","cost":"free","kind":"read","about":"Investigation tools picked by working researchers."},{"name":"Amass","url":"https://github.com/owasp-amass/amass","category":"OSINT & recon","level":"intermediate","cost":"free","kind":"download","about":"Discover an organization's external attack surface.","keywords":"dns subdomain enumeration recon"},{"name":"Sherlock","url":"https://github.com/sherlock-project/sherlock","category":"OSINT & recon","level":"beginner","cost":"free","kind":"download","about":"Look for a username across many sites.","keywords":"social media account"},{"name":"Burp Suite","url":"https://portswigger.net/burp/communitydownload","category":"Web security","level":"beginner","cost":"freemium","kind":"download","about":"Intercept and change web traffic. The standard web testing tool.","keywords":"proxy xss pentest interceptor"},{"name":"ZAP","url":"https://www.zaproxy.org","category":"Web security","level":"beginner","cost":"free","kind":"download","about":"Open-source web proxy and scanner.","keywords":"xss vulnerability scanner pentest"},{"name":"OWASP Top 10","url":"https://owasp.org/projects/top-ten","category":"Web security","level":"beginner","cost":"free","kind":"read","about":"The most critical web application risks, explained.","keywords":"xss injection vulnerabilities"},{"name":"OWASP Cheat Sheets","url":"https://cheatsheetseries.owasp.org","category":"Web security","level":"intermediate","cost":"free","kind":"read","about":"Short, practical guides to building things securely.","keywords":"secure coding xss password"},{"name":"OWASP Testing Guide","url":"https://owasp.org/projects/web-security-testing-guide","category":"Web security","level":"intermediate","cost":"free","kind":"read","about":"A full checklist for testing web applications.","keywords":"pentest wstg"},{"name":"ffuf","url":"https://github.com/ffuf/ffuf","category":"Web security","level":"intermediate","cost":"free","kind":"download","about":"Fast fuzzer for hidden paths and parameters.","keywords":"directory brute force fuzzing"},{"name":"sqlmap","url":"https://sqlmap.org","category":"Web security","level":"intermediate","cost":"free","kind":"download","about":"Detect and test SQL injection.","keywords":"sqli database"},{"name":"Nuclei","url":"https://github.com/projectdiscovery/nuclei","category":"Web security","level":"intermediate","cost":"free","kind":"download","about":"Scan for known issues using community templates.","keywords":"vulnerability scanner cve"},{"name":"PayloadsAllTheThings","url":"https://github.com/swisskyrepo/PayloadsAllTheThings","category":"Web security","level":"intermediate","cost":"free","kind":"read","about":"Payloads and bypasses for each bug class.","keywords":"xss sqli cheat sheet"},{"name":"SecLists","url":"https://github.com/danielmiessler/SecLists","category":"Web security","level":"beginner","cost":"free","kind":"download","about":"Wordlists for usernames, paths, payloads and more.","keywords":"password list brute force"},{"name":"CSP Evaluator","url":"https://csp-evaluator.withgoogle.com","category":"Web security","level":"intermediate","cost":"free","kind":"online","about":"Check a Content Security Policy for weak spots.","keywords":"xss headers"},{"name":"Nmap","url":"https://nmap.org","category":"Network","level":"beginner","cost":"free","kind":"download","about":"Find hosts, open ports and services.","keywords":"port scanner scan network ping"},{"name":"Wireshark","url":"https://www.wireshark.org","category":"Network","level":"beginner","cost":"free","kind":"download","about":"Capture and read network traffic.","keywords":"packet sniffer pcap dns http wifi"},{"name":"tcpdump","url":"https://www.tcpdump.org","category":"Network","level":"intermediate","cost":"free","kind":"download","about":"Packet capture from the command line.","keywords":"packet sniffer pcap linux"},{"name":"Zeek","url":"https://zeek.org","category":"Network","level":"advanced","cost":"free","kind":"download","about":"Turn network traffic into detailed security logs.","keywords":"nsm ids logs pcap"},{"name":"Suricata","url":"https://suricata.io","category":"Network","level":"advanced","cost":"free","kind":"download","about":"Network intrusion detection and prevention.","keywords":"ids ips firewall rules"},{"name":"Practice packet captures","url":"https://www.malware-traffic-analysis.net","category":"Network","level":"intermediate","cost":"free","kind":"download","about":"Real malware traffic with exercises. Files are live malware, so use a lab.","keywords":"pcap wireshark"},{"name":"Ghidra","url":"https://github.com/NationalSecurityAgency/ghidra","category":"Reverse engineering & malware","level":"intermediate","cost":"free","kind":"download","about":"Disassembler and decompiler from the NSA.","keywords":"binary exe decompile"},{"name":"x64dbg","url":"https://x64dbg.com","category":"Reverse engineering & malware","level":"intermediate","cost":"free","kind":"download","about":"Windows debugger for 32 and 64-bit programs.","keywords":"exe binary debug"},{"name":"radare2","url":"https://www.radare.org","category":"Reverse engineering & malware","level":"advanced","cost":"free","kind":"download","about":"Command-line reverse engineering framework.","keywords":"binary disassembler"},{"name":"ANY.RUN","url":"https://any.run","category":"Reverse engineering & malware","level":"beginner","cost":"freemium","kind":"online","about":"Interactive online malware sandbox.","keywords":"virus file analysis"},{"name":"VirusTotal","url":"https://www.virustotal.com","category":"Reverse engineering & malware","level":"beginner","cost":"freemium","kind":"online","about":"Scan a file or link with many engines. Uploads are shared, so nothing private.","keywords":"virus antivirus hash url"},{"name":"Compiler Explorer","url":"https://godbolt.org","category":"Reverse engineering & malware","level":"intermediate","cost":"free","kind":"online","about":"See the assembly your code turns into.","keywords":"godbolt assembler"},{"name":"YARA","url":"https://virustotal.github.io/yara/","category":"Reverse engineering & malware","level":"intermediate","cost":"free","kind":"download","about":"Write rules that identify malware families.","keywords":"virus signature detection"},{"name":"Autopsy","url":"https://www.autopsy.com","category":"Forensics & incident response","level":"beginner","cost":"free","kind":"download","about":"Graphical disk forensics.","keywords":"recover deleted files hard drive image"},{"name":"Volatility 3","url":"https://github.com/volatilityfoundation/volatility3","category":"Forensics & incident response","level":"advanced","cost":"free","kind":"download","about":"Extract evidence from memory images.","keywords":"ram dump memory"},{"name":"CyberChef","url":"https://gchq.github.io/CyberChef/","category":"Forensics & incident response","level":"beginner","cost":"free","kind":"online","about":"Decode, decrypt and convert data in the browser.","keywords":"base64 hex hash encode cipher decoder"},{"name":"Eric Zimmerman's Tools","url":"https://ericzimmerman.github.io","category":"Forensics & incident response","level":"intermediate","cost":"free","kind":"download","about":"Windows forensics tools used across the industry.","keywords":"registry event log artifacts"},{"name":"Velociraptor","url":"https://docs.velociraptor.app","category":"Forensics & incident response","level":"advanced","cost":"free","kind":"download","about":"Hunt and collect evidence across many machines.","keywords":"endpoint edr dfir"},{"name":"The DFIR Report","url":"https://thedfirreport.com","category":"Forensics & incident response","level":"intermediate","cost":"freemium","kind":"read","about":"Real intrusions, step by step.","keywords":"ransomware incident"},{"name":"MITRE ATT&CK","url":"https://attack.mitre.org","category":"Detection & threat intel","level":"intermediate","cost":"free","kind":"read","about":"The shared map of attacker techniques.","keywords":"ttp tactics framework"},{"name":"CISA KEV Catalog","url":"https://www.cisa.gov/known-exploited-vulnerabilities-catalog","category":"Detection & threat intel","level":"beginner","cost":"free","kind":"online","about":"Vulnerabilities known to be exploited. Patch these first.","keywords":"cve exploited patch"},{"name":"NVD","url":"https://nvd.nist.gov","category":"Detection & threat intel","level":"beginner","cost":"free","kind":"online","about":"Details and scores for published CVEs.","keywords":"cve cvss vulnerability"},{"name":"Sigma","url":"https://github.com/SigmaHQ/sigma","category":"Detection & threat intel","level":"intermediate","cost":"free","kind":"download","about":"Detection rules that work across SIEM products.","keywords":"siem rules"},{"name":"Wazuh","url":"https://wazuh.com","category":"Detection & threat intel","level":"intermediate","cost":"free","kind":"download","about":"Open-source SIEM and endpoint monitoring. Good for a home lab.","keywords":"siem edr logs"},{"name":"MISP","url":"https://www.misp-project.org","category":"Detection & threat intel","level":"advanced","cost":"free","kind":"download","about":"Share and store threat intelligence.","keywords":"ioc sharing"},{"name":"abuse.ch","url":"https://abuse.ch","category":"Detection & threat intel","level":"intermediate","cost":"free","kind":"online","about":"Community feeds of malware, botnets and bad URLs.","keywords":"ioc feed"},{"name":"Exploit Database","url":"https://www.exploit-db.com","category":"Detection & threat intel","level":"intermediate","cost":"free","kind":"online","about":"Archive of public exploits, useful for verifying exposure.","keywords":"cve searchsploit poc"},{"name":"Hashcat","url":"https://hashcat.net/hashcat/","category":"Passwords & crypto","level":"intermediate","cost":"free","kind":"download","about":"Fast password recovery on the GPU.","keywords":"crack hash cracker"},{"name":"John the Ripper","url":"https://www.openwall.com/john/","category":"Passwords & crypto","level":"intermediate","cost":"free","kind":"download","about":"Password auditing for many hash types.","keywords":"crack hash cracker"},{"name":"Bitwarden","url":"https://bitwarden.com","category":"Passwords & crypto","level":"beginner","cost":"freemium","kind":"download","about":"Open-source password manager. Use one before anything else here.","keywords":"vault 2fa"},{"name":"SSL Labs Server Test","url":"https://www.ssllabs.com/ssltest/","category":"Passwords & crypto","level":"beginner","cost":"free","kind":"online","about":"Grade a site's TLS setup.","keywords":"https certificate scanner"},{"name":"flAWS","url":"http://flaws.cloud","category":"Cloud & containers","level":"beginner","cost":"free","kind":"online","about":"Learn common AWS mistakes by exploiting them.","keywords":"s3 amazon"},{"name":"CloudGoat","url":"https://github.com/RhinoSecurityLabs/cloudgoat","category":"Cloud & containers","level":"advanced","cost":"free","kind":"download","about":"Vulnerable AWS setups to deploy in your own account.","keywords":"amazon iam"},{"name":"Prowler","url":"https://github.com/prowler-cloud/prowler","category":"Cloud & containers","level":"intermediate","cost":"free","kind":"download","about":"Audit cloud accounts against security benchmarks.","keywords":"aws azure gcp compliance"},{"name":"Trivy","url":"https://github.com/aquasecurity/trivy","category":"Cloud & containers","level":"beginner","cost":"free","kind":"download","about":"Scan containers, code and dependencies.","keywords":"docker vulnerability scanner kubernetes"},{"name":"Kubernetes Goat","url":"https://github.com/madhuakula/kubernetes-goat","category":"Cloud & containers","level":"advanced","cost":"free","kind":"download","about":"A vulnerable cluster for practice.","keywords":"k8s docker"},{"name":"Professor Messer","url":"https://www.professormesser.com","category":"Courses & career","level":"beginner","cost":"free","kind":"read","about":"Complete free video courses for CompTIA Security+ and Network+.","keywords":"certificate exam training"},{"name":"Cisco Networking Academy","url":"https://www.netacad.com","category":"Courses & career","level":"beginner","cost":"free","kind":"read","about":"Free networking and security courses with certificates.","keywords":"ccna networks training"},{"name":"roadmap.sh: Cyber Security","url":"https://roadmap.sh/cyber-security","category":"Courses & career","level":"beginner","cost":"free","kind":"read","about":"A visual path of what to learn next.","keywords":"career plan"},{"name":"Security Certification Roadmap","url":"https://pauljerimy.com/security-certification-roadmap/","category":"Courses & career","level":"beginner","cost":"free","kind":"read","about":"Hundreds of certifications by field and level.","keywords":"cissp oscp ceh security+ exam"},{"name":"OpenSecurityTraining2","url":"https://p.ost2.fyi","category":"Courses & career","level":"advanced","cost":"free","kind":"read","about":"Deep courses on architecture, reversing and firmware.","keywords":"assembly training"},{"name":"HackerOne Hacker101","url":"https://www.hacker101.com","category":"Courses & career","level":"beginner","cost":"free","kind":"read","about":"Free web security course and CTF from HackerOne.","keywords":"training xss"},{"name":"HackerOne","url":"https://www.hackerone.com","category":"Bug bounty","level":"intermediate","cost":"free","kind":"online","about":"Bug bounty and disclosure programs."},{"name":"Bugcrowd","url":"https://www.bugcrowd.com","category":"Bug bounty","level":"intermediate","cost":"free","kind":"online","about":"Bug bounty programs, with a free university."},{"name":"Intigriti","url":"https://www.intigriti.com","category":"Bug bounty","level":"intermediate","cost":"free","kind":"online","about":"European bug bounty platform with monthly challenges."},{"name":"HackerOne Hacktivity","url":"https://hackerone.com/hacktivity/overview","category":"Bug bounty","level":"intermediate","cost":"free","kind":"read","about":"Read real disclosed reports to see what gets accepted.","keywords":"writeups disclosed"},{"name":"Krebs on Security","url":"https://krebsonsecurity.com","category":"News & community","level":"beginner","cost":"free","kind":"read","about":"Investigative reporting on cybercrime."},{"name":"BleepingComputer","url":"https://www.bleepingcomputer.com","category":"News & community","level":"beginner","cost":"free","kind":"read","about":"Daily security news."},{"name":"Risky Business","url":"https://risky.biz","category":"News & community","level":"intermediate","cost":"free","kind":"read","about":"Weekly podcast on the news that matters."},{"name":"Darknet Diaries","url":"https://darknetdiaries.com","category":"News & community","level":"beginner","cost":"free","kind":"read","about":"True stories from the dark side of the internet.","keywords":"podcast"},{"name":"r/netsec","url":"https://www.reddit.com/r/netsec/","category":"News & community","level":"advanced","cost":"free","kind":"read","about":"Technical security research, moderated."}];
+const TOPICS = {"Hands-on practice":{"short":"Practice","color":"#1c7050"},"OSINT & recon":{"short":"OSINT","color":"#1f5a73"},"Web security":{"short":"Web","color":"#8c2f3b"},"Network":{"short":"Network","color":"#2b5b94"},"Reverse engineering & malware":{"short":"Malware","color":"#6b2f5e"},"Forensics & incident response":{"short":"Forensics","color":"#7d5c22"},"Detection & threat intel":{"short":"Detection","color":"#21736a"},"Passwords & crypto":{"short":"Passwords","color":"#4a5662"},"Cloud & containers":{"short":"Cloud","color":"#3d69a8"},"Courses & career":{"short":"Courses","color":"#9a5a2a"},"Bug bounty":{"short":"Bounty","color":"#7a2230"},"News & community":{"short":"News","color":"#55642f"}};
 const PATHS = {"Start from zero":{"about":"New to security? Go in this order.","steps":[["Bitwarden","Secure your own accounts first."],["Cisco Networking Academy","Learn how networks work."],["OverTheWire","Get comfortable with Linux. Do Bandit."],["TryHackMe","Follow a beginner path from start to finish."],["Wireshark","Watch the traffic you learned about."],["Professor Messer","Fill the gaps with Security+."]]},"Web bug hunter":{"about":"From your first web bug to your first report.","steps":[["OWASP Top 10","Know what you are looking for."],["Burp Suite","Install it and learn the proxy."],["PortSwigger Web Security Academy","Do the labs. This is the main work."],["OWASP Juice Shop","Practice without step-by-step hints."],["HackerOne Hacktivity","Read real reports."],["Intigriti","Pick one program and read its rules first."]]},"SOC analyst":{"about":"Learn to detect and investigate attacks.","steps":[["Wireshark","Read traffic with confidence."],["MITRE ATT&CK","Learn how attacker behavior is described."],["LetsDefend","Work alerts like an analyst."],["Wazuh","Build a small SIEM at home."],["Sigma","Write your first detection rule."],["CyberDefenders","Investigate full cases."]]},"OSINT investigator":{"about":"Find, check and record public information.","steps":[["OSINT Framework","See which sources exist."],["Wayback Machine","Recover deleted and changed pages."],["crt.sh","Discover a company's domains."],["urlscan.io","Inspect links without visiting them."],["Shodan","Find exposed devices."],["Bellingcat Toolkit","Learn from working investigators."]]}};
+const TASKS = {"Check a phishing link":{"about":"Look at it from a safe distance. Do not open it yourself.","steps":[["urlscan.io","See a screenshot of the page and where it leads. Scans can be public, so remove personal details from the link."],["VirusTotal","Ask many security engines about the link at once."],["ANY.RUN","Still unsure? Open it inside an online sandbox."]]},"Find out if my email leaked":{"about":"Check first, then change any password you used twice.","steps":[["Have I Been Pwned","Enter your email and see which breaches include it."],["Bitwarden","Give every account its own password."]]},"Check a suspicious file":{"about":"Never open it on your own computer to find out.","steps":[["VirusTotal","Scan it with many engines. Uploads are shared, so nothing private."],["ANY.RUN","Watch what the file does when it runs in a sandbox."],["YARA","Write a rule to find similar files."]]},"Test my own website":{"about":"Start with the quick checks. Scan only sites you own or may test.","steps":[["SSL Labs Server Test","Get a grade for the HTTPS setup."],["CSP Evaluator","Find weak spots in the content security policy."],["ZAP","Scan the site for common problems."],["OWASP Cheat Sheets","Look up how to fix what you found."]]},"Decode a strange string":{"about":"Base64, hex, URL encoding, or something you do not recognize.","steps":[["CyberChef","Paste it in and try the Magic operation."],["Hashcat","If it is a password hash you may test, its example list helps you name the type."]]},"Look up a vulnerability":{"about":"You have a CVE number and need to know how urgent it is.","steps":[["CISA KEV Catalog","If it is listed here, attackers already use it."],["NVD","Read the details, score and affected versions."],["Exploit Database","See whether a public exploit exists."]]},"Map a company's domains":{"about":"Find what is visible from the internet, starting with one domain.","steps":[["crt.sh","List names from its certificates."],["DNSDumpster","See its DNS records and hosts."],["Censys","Look up the hosts and services behind them."],["Amass","Automate the search when you need more."]]},"Build a home lab":{"about":"Safe targets and tools to run on your own machine.","steps":[["OWASP Juice Shop","Run a broken shop and attack it."],["Wazuh","Collect logs and watch your attacks appear."],["Wireshark","Record the traffic between them."]]}};
+const LEVELS = {beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced'};
+const COSTS = {free: 'Free', freemium: 'Free tier', paid: 'Paid'};
+const KINDS = {online: 'Online', download: 'Download', read: 'Read or watch'};
+const FACETS = {
+  kind: ['Type', KINDS], level: ['Level', LEVELS], cost: ['Cost', COSTS],
+  category: ['Topic', Object.fromEntries(Object.keys(TOPICS).map(name => [name, name]))],
+};
 const $ = id => document.getElementById(id);
 const byName = new Map(ITEMS.map(item => [item.name, item]));
-const fields = ['q', 'category', 'level', 'cost'];
-let path = '', savedOnly = false, saved = new Set();
-try { saved = new Set(JSON.parse(localStorage.getItem('saved')) || []); } catch {}
+const guides = {...PATHS, ...TASKS};
+const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
+
+// Includes words from the jobs a tool helps with, so "phishing" finds urlscan.io.
+const text = new Map(ITEMS.map(item => [item.name, [item.name, item.about, item.category, KINDS[item.kind], item.keywords || '',
+  ...Object.keys(TASKS).filter(title => TASKS[title].steps.some(([name]) => name === item.name))].join(' ').toLowerCase()]));
+
+function stored(key) {
+  try { const value = JSON.parse(localStorage.getItem(key)); return new Set(Array.isArray(value) ? value : []); } catch { return new Set(); }
+}
+function store(key, set) { try { localStorage.setItem(key, JSON.stringify([...set])); } catch {} }
+const saved = stored('saved'), done = stored('library-done');
+for (const name of saved) if (!byName.has(name)) saved.delete(name);
+
+let state = {};
+const blank = () => ({q: '', category: '', kind: '', level: '', cost: '', saved: false, guide: ''});
+function fromUrl() {
+  const query = new URLSearchParams(location.search), next = blank();
+  next.q = query.get('q') || '';
+  for (const key in FACETS) if (Object.hasOwn(FACETS[key][1], query.get(key) || '')) next[key] = query.get(key);
+  next.saved = query.get('saved') === '1';
+  const guide = query.get('path') || query.get('task') || '';
+  if (Object.hasOwn(guides, guide)) return {...blank(), guide};
+  return next;
+}
+function toUrl() {
+  const query = new URLSearchParams();
+  if (state.guide) query.set(state.guide in PATHS ? 'path' : 'task', state.guide);
+  else {
+    if (state.q.trim()) query.set('q', state.q.trim());
+    for (const key in FACETS) if (state[key]) query.set(key, state[key]);
+    if (state.saved) query.set('saved', '1');
+  }
+  return query.size ? '?' + query : location.pathname;
+}
+// Typing replaces the address. Every other step can be undone with the Back button.
+function go(change, typing) {
+  state = {...state, ...change};
+  $('q').value = state.q;
+  try { history[typing ? 'replaceState' : 'pushState'](null, '', toUrl()); } catch {}
+  render();
+  if (state.guide && !typing) {
+    $('guideTitle').focus({preventScroll: true});
+    const top = $('browse').getBoundingClientRect().top;
+    if (top < 60 || top > innerHeight * .6) $('browse').scrollIntoView();
+  }
+}
 
 function el(tag, props = {}, ...children) {
-  const node = Object.assign(document.createElement(tag), props);
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) key.includes('-') ? node.setAttribute(key, value) : node[key] = value;
   node.append(...children);
   return node;
 }
-function card(item, step, why) {
-  const isSaved = saved.has(item.name);
-  const save = el('button', {className: 'save', textContent: isSaved ? '★' : '☆', title: isSaved ? 'Remove from saved' : 'Save'});
-  save.setAttribute('aria-pressed', isSaved);
-  save.setAttribute('aria-label', 'Save ' + item.name);
+function icon(path, size, box = 24) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), shape = document.createElementNS(svg.namespaceURI, 'path');
+  for (const [key, value] of Object.entries({width: size, height: size, viewBox: `0 0 ${box} ${box}`, 'aria-hidden': 'true'})) svg.setAttribute(key, value);
+  shape.setAttribute('d', path);
+  svg.append(shape);
+  return svg;
+}
+function cover(item) {
+  const node = el('span', {className: 'cover', textContent: item.name[0].toUpperCase(), 'aria-hidden': 'true'});
+  node.style.setProperty('--c', TOPICS[item.category].color);
+  return node;
+}
+function countSaved() { $('savedCount').textContent = saved.size; $('savedCount').hidden = !saved.size; }
+const words = () => state.q.toLowerCase().split(/\s+/).filter(Boolean);
+function marked(value) {
+  const terms = words().map(word => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  if (!terms.length || state.guide) return [value];
+  return value.split(new RegExp('(' + terms.join('|') + ')', 'gi')).map((part, i) => i % 2 ? el('mark', {textContent: part}) : part);
+}
+function card(item, tag, why) {
+  const save = el('button', {className: 'save', 'aria-label': 'Save ' + item.name, 'aria-pressed': saved.has(item.name), title: 'Save'},
+    icon('M6 3.500h12v17l-6-4.500-6 4.500z', 22));
   save.onclick = () => {
     saved.has(item.name) ? saved.delete(item.name) : saved.add(item.name);
-    try { localStorage.setItem('saved', JSON.stringify([...saved])); } catch {}
-    const on = saved.has(item.name);
-    save.textContent = on ? '★' : '☆';
-    save.title = on ? 'Remove from saved' : 'Save';
-    save.setAttribute('aria-pressed', on);
-    if (savedOnly) render();
+    store('saved', saved);
+    save.setAttribute('aria-pressed', saved.has(item.name));
+    state.saved ? render() : countSaved();
   };
-  const link = el('a', {href: item.url, target: '_blank', rel: 'noopener', textContent: (step ? step + '. ' : '') + item.name});
-  const cost = {free: 'Free', freemium: 'Free tier', paid: 'Paid'}[item.cost];
-  return el('li', {className: 'card'}, link, save,
-    ...(why ? [el('p', {className: 'why', textContent: why})] : []), el('p', {textContent: item.about}),
-    el('div', {className: 'tags mono'}, el('span', {className: item.cost, textContent: cost}), el('span', {className: 'level', textContent: item.level})));
+  const rank = Object.keys(LEVELS).indexOf(item.level);
+  const bars = el('span', {className: 'bars', 'aria-hidden': 'true'}, ...[0, 1, 2].map(i => el('i', {className: i <= rank ? 'on' : ''})));
+  const node = el(tag, {className: 'card'}, cover(item),
+    el('a', {href: item.url, target: '_blank', rel: 'noopener'}, ...marked(item.name)),
+    el('div', {}, ...(why ? [el('p', {className: 'why', textContent: why})] : []), el('p', {}, ...marked(item.about))),
+    el('div', {className: 'facts'}, el('span', {className: 'level'}, bars, LEVELS[item.level]), el('span', {textContent: COSTS[item.cost]}), el('span', {textContent: KINDS[item.kind]})),
+    save);
+  node.dataset.name = item.name;
+  return node;
 }
-function matches(item) {
-  const words = $('q').value.toLowerCase().split(/\s+/).filter(Boolean);
-  const text = (item.name + ' ' + item.about + ' ' + item.category).toLowerCase();
-  return words.every(word => text.includes(word)) && (!savedOnly || saved.has(item.name)) &&
-    ['category', 'level', 'cost'].every(key => !$(key).value || item[key] === $(key).value);
-}
-function render() {
-  const list = $('list');
-  list.replaceChildren();
-  let count = 0;
-  if (path) {
-    const steps = PATHS[path].steps;
-    count = steps.length;
-    list.append(el('h2', {textContent: path}), el('ol', {className: 'grid'}, ...steps.map(([name, why], i) => card(byName.get(name), i + 1, why))));
-  } else {
-    for (const category of new Set(ITEMS.map(item => item.category))) {
-      const items = ITEMS.filter(item => item.category === category && matches(item));
-      if (!items.length) continue;
-      count += items.length;
-      list.append(el('h2', {textContent: category}), el('ul', {className: 'grid'}, ...items.map(item => card(item))));
-    }
-    if (!count) list.append(el('p', {className: 'empty', textContent: savedOnly && !saved.size ? 'Nothing saved yet. Use the star on any card.' : 'No matches. Try fewer words or clear the filters.'}));
-  }
-  $('count').textContent = path ? PATHS[path].about : count + (count === 1 ? ' resource' : ' resources');
-  $('clear').hidden = !path && !savedOnly && fields.every(id => !$(id).value);
-  $('saved').setAttribute('aria-pressed', savedOnly);
-  for (const button of $('paths').children) button.setAttribute('aria-pressed', button.textContent === path);
-  const query = new URLSearchParams();
-  if (path) query.set('path', path);
-  else for (const id of fields) if ($(id).value) query.set(id, $(id).value);
-  try { history.replaceState(null, '', query.size ? '?' + query : location.pathname); } catch {}
-}
-function reset() { fields.forEach(id => $(id).value = ''); path = ''; savedOnly = false; }
 
-for (const category of new Set(ITEMS.map(item => item.category))) $('category').append(el('option', {value: category, textContent: category}));
-for (const name of Object.keys(PATHS)) $('paths').append(el('button', {textContent: name, onclick: () => { const on = path !== name; reset(); if (on) path = name; render(); }}));
-fields.forEach(id => $(id).addEventListener('input', () => { path = ''; render(); }));
-$('saved').onclick = () => { savedOnly = !savedOnly; path = ''; render(); };
-$('clear').onclick = () => { reset(); render(); };
-const start = new URLSearchParams(location.search);
-fields.forEach(id => { $(id).value = start.get(id) || ''; });
-if (Object.hasOwn(PATHS, start.get('path') || '')) path = start.get('path');
+function matches(item, except) {
+  return words().every(word => text.get(item.name).includes(word)) && (!state.saved || saved.has(item.name)) &&
+    Object.keys(FACETS).every(key => key === except || !state[key] || item[key] === state[key]);
+}
+function score(item) {
+  const name = item.name.toLowerCase(), about = item.about.toLowerCase();
+  return words().reduce((sum, word) => sum + (name.startsWith(word) ? 8 : name.includes(word) ? 5 : about.includes(word) ? 2 : 1), 0);
+}
+
+function guideButton(title) {
+  return el('button', {className: 'task', onclick: () => go({...blank(), guide: title})}, el('b', {textContent: title}),
+    el('small', {textContent: TASKS[title].steps.map(([name]) => name).join(', ')}), arrow());
+}
+function arrow() {
+  const svg = icon('M4 12h15M13 6l6 6-6 6', 24);
+  svg.setAttribute('fill', 'none'); svg.setAttribute('stroke', 'currentColor'); svg.setAttribute('stroke-width', '2.200');
+  return svg;
+}
+const doneKey = (title, name) => title + ' / ' + name;
+const progress = title => PATHS[title].steps.filter(([name]) => done.has(doneKey(title, name))).length;
+function meter(title) {
+  const bar = el('i');
+  bar.style.width = progress(title) / PATHS[title].steps.length * 100 + '%';
+  return el('div', {className: 'meter', 'aria-hidden': 'true'}, bar);
+}
+function drawPaths() {
+  $('paths').replaceChildren(...Object.entries(PATHS).map(([title, {about, steps}]) => {
+    const n = progress(title);
+    return el('li', {}, el('button', {className: 'path', onclick: () => go({...blank(), guide: title})},
+      el('span', {className: 'stack'}, ...steps.map(([name]) => cover(byName.get(name)))), el('h3', {textContent: title}), el('p', {textContent: about}), el('p', {className: 'names', textContent: steps.map(([name]) => name).join(', ')}), meter(title),
+      el('small', {textContent: n === steps.length ? 'Finished' : n ? `${n} of ${steps.length} done` : plural(steps.length, 'step')})));
+  }));
+}
+
+function drawGuide() {
+  const title = state.guide, {about, steps} = guides[title], isPath = title in PATHS;
+  const next = steps.findIndex(([name]) => !done.has(doneKey(title, name)));
+  const list = el('ol', {className: 'steps'}, ...steps.map(([name, why], i) => {
+    const key = doneKey(title, name), ticked = isPath && done.has(key);
+    const dot = isPath
+      ? el('button', {className: 'dot' + (i === next ? ' next' : ''), 'aria-pressed': ticked, 'aria-label': `Step ${i + 1}, ${name}: done`, title: ticked ? 'Mark as not done' : 'Mark as done', textContent: ticked ? '✓' : i + 1})
+      : el('span', {className: 'dot', textContent: i + 1, 'aria-hidden': 'true'});
+    if (isPath) dot.onclick = () => {
+      ticked ? done.delete(key) : done.add(key);
+      store('library-done', done);
+      render();
+      document.querySelectorAll('.dot')[i].focus();
+    };
+    return el('li', {className: 'step' + (ticked ? ' done' : '')}, dot, card(byName.get(name), 'div', why));
+  }));
+  const n = isPath ? progress(title) : 0;
+  $('view').replaceChildren(el('div', {className: 'about'}, el('button', {className: 'back', textContent: '← All resources', onclick: () => go(blank())}),
+    el('h2', {textContent: title, tabIndex: -1, id: 'guideTitle'}), el('p', {className: 'lead', textContent: about}),
+    ...(isPath ? [el('div', {className: 'track'}, meter(title), el('span', {role: 'status', textContent: n === steps.length ? 'Finished. Well done.' : `${n} of ${steps.length} done`}))] : [])), list);
+}
+
+function drawList(items) {
+  const chips = Object.keys(FACETS).filter(key => state[key]).map(key =>
+    el('button', {className: 'chip', textContent: FACETS[key][1][state[key]] + ' ×', 'aria-label': 'Remove filter: ' + FACETS[key][1][state[key]], onclick: () => go({[key]: ''})}));
+  if (state.saved) chips.push(el('button', {className: 'chip', textContent: 'Saved ×', 'aria-label': 'Remove filter: Saved', onclick: () => go({saved: false})}));
+  if (chips.length + !!state.q > 1) chips.push(el('button', {className: 'chip all', textContent: 'Clear all', onclick: () => go(blank())}));
+  const out = [el('div', {className: 'status'}, el('strong', {role: 'status', textContent: plural(items.length, 'resource')}), ...chips)];
+  if (!items.length) {
+    const none = state.saved && !saved.size;
+    out.push(el('div', {className: 'empty'}, el('h3', {textContent: none ? 'Nothing saved yet' : 'Nothing on the shelf matches'}),
+      el('p', {textContent: none ? 'Use the bookmark on any card to keep it here.' : 'Try one shorter word, or remove a filter.'}),
+      el('button', {className: 'chip', textContent: 'Show all resources', onclick: () => go(blank())})));
+  } else if (state.q.trim()) {
+    out.push(el('ul', {className: 'grid'}, ...[...items].sort((a, b) => score(b) - score(a)).map(item => card(item, 'li'))));
+  } else for (const topic in TOPICS) {
+    const group = items.filter(item => item.category === topic);
+    if (group.length) out.push(el('section', {className: 'topic'}, el('h3', {textContent: topic}), el('ul', {className: 'grid'}, ...group.map(item => card(item, 'li')))));
+  }
+  $('view').replaceChildren(...out);
+}
+
+function drawFilters() {
+  const focused = document.activeElement?.dataset?.opt;
+  $('groups').replaceChildren(...Object.entries(FACETS).map(([key, [title, options]]) => el('fieldset', {}, el('legend', {textContent: title}),
+    el('div', {}, ...Object.entries(options).filter(([value]) => ITEMS.some(item => item[key] === value)).map(([value, label]) => {
+      const on = state[key] === value, n = ITEMS.filter(item => item[key] === value && matches(item, key)).length;
+      const button = el('button', {className: 'opt', 'aria-pressed': on, disabled: !n && !on, onclick: () => go({[key]: on ? '' : value})}, el('span', {textContent: label}), el('span', {textContent: n}));
+      button.dataset.opt = key + value;
+      return button;
+    })))));
+  if (focused) [...document.querySelectorAll('.opt')].find(node => node.dataset.opt === focused)?.focus({preventScroll: true});
+  const active = Object.keys(FACETS).filter(key => state[key]).length;
+  $('filterTitle').textContent = active ? `Filters (${active})` : 'Filters';
+}
+
+function render() {
+  const {guide} = state, items = ITEMS.filter(item => matches(item));
+  const busy = !!(guide || state.q.trim() || state.saved || Object.keys(FACETS).some(key => state[key]));
+  const hits = new Set(guide ? guides[guide].steps.map(([name]) => name) : items.map(item => item.name));
+  document.body.classList.toggle('busy', busy);
+  $('shelf').classList.toggle('sorting', busy);
+  for (const spine of document.querySelectorAll('.spine')) spine.classList.toggle('hit', busy && hits.has(spine.dataset.name));
+  for (const label of document.querySelectorAll('.label')) label.setAttribute('aria-pressed', label.dataset.topic === state.category);
+  $('start').hidden = $('cap').hidden = busy;
+  $('filters').hidden = !!guide;
+  $('browse').classList.toggle('wide', !!guide);
+  $('saved').setAttribute('aria-pressed', state.saved);
+  countSaved();
+  $('wipe').hidden = !state.q;
+  $('key').hidden = !!state.q;
+  $('tip').hidden = true;
+  if (guide) drawGuide(); else { drawFilters(); drawList(items); if (!busy) drawPaths(); }
+  const first = busy && document.querySelector('.spine.hit');
+  if (first && $('scroll').scrollWidth > $('scroll').clientWidth) $('scroll').scrollLeft = first.offsetLeft + first.offsetParent.offsetLeft - 60;
+}
+
+function drawShelf() {
+  let i = 0;
+  $('row').append(...Object.entries(TOPICS).map(([topic, {short, color}]) => {
+    const items = ITEMS.filter(item => item.category === topic);
+    const books = items.map(item => {
+      const wobble = [...item.name].reduce((sum, letter) => sum + letter.charCodeAt(0), 0) % 17;
+      const spine = el('div', {className: 'spine'}, el('span', {textContent: item.name}));
+      spine.dataset.name = item.name;
+      spine.style.cssText = `--c:${color};--i:${i++};--h:${{beginner: 186, intermediate: 212, advanced: 238}[item.level] + wobble}px`;
+      return spine;
+    });
+    const label = el('button', {className: 'label', textContent: short, title: topic, 'aria-label': 'Topic: ' + topic, onclick: () => go({...blank(), category: state.category === topic ? '' : topic})});
+    label.dataset.topic = topic;
+    const group = el('div', {className: 'group'}, el('div', {className: 'books', 'aria-hidden': 'true'}, ...books), label);
+    group.style.setProperty('--n', items.length);
+    return group;
+  }));
+}
+function showCard(name) {
+  const find = () => [...document.querySelectorAll('.card')].find(node => node.dataset.name === name);
+  if (!find()) go(blank());
+  const node = find();
+  node.scrollIntoView({block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  node.classList.remove('found'); void node.offsetWidth; node.classList.add('found');
+  node.querySelector('a').focus({preventScroll: true});
+}
+
+drawShelf();
+$('tasks').append(...Object.keys(TASKS).map(title => el('li', {}, guideButton(title))));
+$('row').addEventListener('click', event => { const spine = event.target.closest('.spine'); if (spine) showCard(spine.dataset.name); });
+$('row').addEventListener('mouseover', event => {
+  const spine = event.target.closest('.spine'), tip = $('tip');
+  tip.hidden = !spine;
+  if (!spine) return;
+  const item = byName.get(spine.dataset.name), box = spine.getBoundingClientRect();
+  tip.replaceChildren(el('b', {textContent: item.name}), item.about);
+  tip.style.left = Math.max(12, Math.min(box.left + box.width / 2 - tip.offsetWidth / 2, document.documentElement.clientWidth - tip.offsetWidth - 12)) + 'px';
+  tip.style.top = Math.max(8, box.top - tip.offsetHeight - 30) + 'px';
+});
+$('row').addEventListener('mouseleave', () => { $('tip').hidden = true; });
+addEventListener('scroll', () => { $('tip').hidden = true; }, {passive: true});
+
+$('q').addEventListener('input', () => {
+  const first = !state.q && !state.guide;
+  go(state.guide ? {...blank(), q: $('q').value} : {q: $('q').value}, !first);
+  // The bar sticks to the top, so bring the results back under it.
+  if ($('shelf').getBoundingClientRect().bottom < 0) $('browse').scrollIntoView();
+});
+$('wipe').onclick = () => { go({q: ''}); $('q').focus(); };
+$('saved').onclick = () => go({...blank(), saved: !state.saved});
+addEventListener('popstate', () => { state = fromUrl(); $('q').value = state.q; render(); });
+addEventListener('keydown', event => {
+  const typing = event.target === $('q');
+  if (event.key === '/' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) { event.preventDefault(); $('q').focus(); $('q').select(); }
+  else if (event.key === 'Escape' && typing) { state.q ? go({q: ''}) : $('q').blur(); }
+  else if (typing && event.key === 'Enter' && !event.isComposing) { event.preventDefault(); matchMedia('(hover:none)').matches ? $('q').blur() : document.querySelector('.card a')?.focus(); }
+  else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    const links = [...document.querySelectorAll('.card a')], at = links.indexOf(event.target);
+    if (at < 0 && !(typing && event.key === 'ArrowDown')) return;
+    event.preventDefault();
+    const to = at + (event.key === 'ArrowDown' ? 1 : -1);
+    to < 0 ? $('q').focus() : links[Math.min(to, links.length - 1)]?.focus();
+  }
+});
+// Filters are always open beside the list, and folded on small screens.
+const wide = matchMedia('(min-width:1001px)');
+const fold = () => { $('filters').open = wide.matches; };
+wide.addEventListener('change', fold);
+fold();
+state = fromUrl();
+$('q').value = state.q;
 render();
 </script>
 </body>

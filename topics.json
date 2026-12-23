@@ -1,0 +1,14 @@
+{
+  "Hands-on practice": {"short": "Practice", "color": "#1c7050"},
+  "OSINT & recon": {"short": "OSINT", "color": "#1f5a73"},
+  "Web security": {"short": "Web", "color": "#8c2f3b"},
+  "Network": {"short": "Network", "color": "#2b5b94"},
+  "Reverse engineering & malware": {"short": "Malware", "color": "#6b2f5e"},
+  "Forensics & incident response": {"short": "Forensics", "color": "#7d5c22"},
+  "Detection & threat intel": {"short": "Detection", "color": "#21736a"},
+  "Passwords & crypto": {"short": "Passwords", "color": "#4a5662"},
+  "Cloud & containers": {"short": "Cloud", "color": "#3d69a8"},
+  "Courses & career": {"short": "Courses", "color": "#9a5a2a"},
+  "Bug bounty": {"short": "Bounty", "color": "#7a2230"},
+  "News & community": {"short": "News", "color": "#55642f"}
+}

@@ -1,0 +1,66 @@
+{
+  "Check a phishing link": {
+    "about": "Look at it from a safe distance. Do not open it yourself.",
+    "steps": [
+      ["urlscan.io", "See a screenshot of the page and where it leads. Scans can be public, so remove personal details from the link."],
+      ["VirusTotal", "Ask many security engines about the link at once."],
+      ["ANY.RUN", "Still unsure? Open it inside an online sandbox."]
+    ]
+  },
+  "Find out if my email leaked": {
+    "about": "Check first, then change any password you used twice.",
+    "steps": [
+      ["Have I Been Pwned", "Enter your email and see which breaches include it."],
+      ["Bitwarden", "Give every account its own password."]
+    ]
+  },
+  "Check a suspicious file": {
+    "about": "Never open it on your own computer to find out.",
+    "steps": [
+      ["VirusTotal", "Scan it with many engines. Uploads are shared, so nothing private."],
+      ["ANY.RUN", "Watch what the file does when it runs in a sandbox."],
+      ["YARA", "Write a rule to find similar files."]
+    ]
+  },
+  "Test my own website": {
+    "about": "Start with the quick checks. Scan only sites you own or may test.",
+    "steps": [
+      ["SSL Labs Server Test", "Get a grade for the HTTPS setup."],
+      ["CSP Evaluator", "Find weak spots in the content security policy."],
+      ["ZAP", "Scan the site for common problems."],
+      ["OWASP Cheat Sheets", "Look up how to fix what you found."]
+    ]
+  },
+  "Decode a strange string": {
+    "about": "Base64, hex, URL encoding, or something you do not recognize.",
+    "steps": [
+      ["CyberChef", "Paste it in and try the Magic operation."],
+      ["Hashcat", "If it is a password hash you may test, its example list helps you name the type."]
+    ]
+  },
+  "Look up a vulnerability": {
+    "about": "You have a CVE number and need to know how urgent it is.",
+    "steps": [
+      ["CISA KEV Catalog", "If it is listed here, attackers already use it."],
+      ["NVD", "Read the details, score and affected versions."],
+      ["Exploit Database", "See whether a public exploit exists."]
+    ]
+  },
+  "Map a company's domains": {
+    "about": "Find what is visible from the internet, starting with one domain.",
+    "steps": [
+      ["crt.sh", "List names from its certificates."],
+      ["DNSDumpster", "See its DNS records and hosts."],
+      ["Censys", "Look up the hosts and services behind them."],
+      ["Amass", "Automate the search when you need more."]
+    ]
+  },
+  "Build a home lab": {
+    "about": "Safe targets and tools to run on your own machine.",
+    "steps": [
+      ["OWASP Juice Shop", "Run a broken shop and attack it."],
+      ["Wazuh", "Collect logs and watch your attacks appear."],
+      ["Wireshark", "Record the traffic between them."]
+    ]
+  }
+}
